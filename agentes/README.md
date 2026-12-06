@@ -3,7 +3,7 @@
 | Agente | Qué hace |
 |---|---|
 | [`planificador`](planificador.agent.md) | Convierte un requerimiento en plan: impacto contra la KB, conflictos y huecos, diseño, tareas ligadas a la KB, estimación por analogía. Jira se publica con el prompt `publicar-en-jira` |
-| [`implementador`](implementador.agent.md) | Implementa una tarea: busca precedentes, confirma reglas en el código, aplica estándares por capa y etiqueta la fuente de todo |
+| [`implementador`](implementador.agent.md) | Implementa una sub-tarea a partir de su `ESPECIFICACIÓN` (prompt `especificar-subtarea`, donde se buscan precedentes en la KB): confirma reglas en el código, aplica estándares por capa y etiqueta la fuente de todo |
 | [`verificador`](verificador.agent.md) | Solo lectura: dice si el código de un objeto hace lo que dicen la regla o el precedente |
 
 Viven aquí como fuente única: el agente y las convenciones de la KB (IDs, capas, catálogo, precedentes) cambian en el mismo PR. Se **usan en los repos de código**, que es donde trabaja el dev.

@@ -9,6 +9,7 @@ lessons:
     que_paso: "El síntoma, con la evidencia concreta (qué falló, cuándo)"
     costo: "Cuántas veces, dónde se detectó (prod/CI/review), a quién afectó"
     causa_raiz: "Por qué pasó — no el síntoma"
+    causa: confirmada           # opcional — confirmada | sospechada (sin el campo = confirmada)
     no_hagas: "La acción que lo provoca"
     haz_en_cambio: "La alternativa correcta"
     guarda:
@@ -16,6 +17,7 @@ lessons:
       detalle: "Test, lint, hook o regla que hoy lo impide (archivo::símbolo). Si es parcial, qué hueco queda."
     evidencia: [INC-0000]          # incidente de Jira, PR, ticket...
     decision: DEC-XXX-NNN       # opcional — la decisión que lo cerró
+    epica: PROJ-100             # opcional — épica abierta que lo va a resolver; se quita al cerrarla
     reglas: [R-XXX-NNN]         # opcional
     codigo:                     # opcional — hace que aparezca al tocar ese código
       - "SP_NOMBRE"

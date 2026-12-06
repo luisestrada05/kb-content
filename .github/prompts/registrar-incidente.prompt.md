@@ -12,21 +12,27 @@ Aquí **no** se crean historias ni sub-tareas, **no** se estima y **no** se publ
 
 Pide (si no te lo dieron):
 - El o los incidentes de Jira de origen. Léelos con el MCP de Atlassian: síntoma, fecha, impacto y lo que se hizo para salir del paso.
-- Lo que encontraste: qué falla, dónde y la evidencia (logs, consultas, `archivo:línea`).
+- Lo que encontraste: qué falla, dónde (objetos: SP, tabla, servicio) y la evidencia (logs, consultas, `archivo:línea`).
 - ¿Ya tienes una propuesta de solución o solo el hallazgo?
 
-**¿Ya existe?** Busca en Jira épicas abiertas que mencionen el mismo objeto o el mismo incidente. Si hay una, no crees otra: agrégale un `HALLAZGO` nuevo (Paso 4) con este incidente. Así se ve cuántas veces ha pasado.
+## Paso 2 — ¿Ya está registrado? Pregúntale a la KB, no a Jira
 
-## Paso 2 — KB
+Cada épica de este carril deja una **lección** en la KB con su `epica` (Paso 5). Por eso la pregunta "¿esto ya pasó?" la contesta la KB, sin recorrer Jira:
 
-- `kb_by_term` con cada objeto involucrado (SP, tabla, servicio), en minúsculas.
-- `kb_find` con el síntoma.
-- `kb_context` de cada regla, lección o precedente que aparezca.
+- `kb_by_term` con cada objeto involucrado, en minúsculas, con `type: lesson`.
+- `kb_by_term` con la clave del incidente (si ya alguien lo registró).
+- `kb_find` con el síntoma, con `type: lesson`.
+- `kb_context` de cada lección, regla o precedente que aparezca.
 
-Cosas que importan aquí:
-- **Ya había una lección** de ese error → es un error repetido: su guarda no alcanzó. Dilo en el hallazgo.
-- **La regla dice una cosa y el código otra** → anótalo como divergencia, con ambas citas.
-- No hay nada → "sin antecedentes en la KB".
+| La KB devuelve | Qué haces |
+|---|---|
+| Lección con **`Épica abierta: <CLAVE>`** y la misma causa (o el mismo síntoma en el mismo objeto) | **Es repetido.** No crees épica: ve directo a `<CLAVE>` y agrega un `HALLAZGO` con este incidente (Paso 4). En el Paso 5, el incidente se suma a la `evidencia` de esa lección |
+| Lección **sin** épica abierta (ya se había resuelto) | **Regresión**: la guarda no alcanzó. Épica nueva; dilo en el hallazgo y cita la lección |
+| Lección con épica abierta pero en duda si es la misma causa | Muéstrala y **pregunta** al dev; no decidas tú |
+| Regla cuyo código hace otra cosa | Anótalo como divergencia, con ambas citas |
+| Nada | "sin antecedentes en la KB"; épica nueva |
+
+Solo lees en Jira la épica que te dio la KB. La KB es una foto: si la lección dice épica abierta, confirma con el MCP de Atlassian que esa épica sigue abierta antes de comentar; si ya está cerrada, trátalo como regresión.
 
 ## Paso 3 — Proponer 🧑
 
@@ -109,8 +115,15 @@ Con el MCP de Atlassian, solo lo aprobado:
 
 Solo se agregan comentarios: si después aparece algo nuevo, es otro `HALLAZGO` u otro `DISEÑO PROPUESTO`, nunca una edición.
 
-## Paso 5 — ¿Va a la KB ya?
+## Paso 5 — Registrar en la KB (siempre)
 
-El error ya ocurrió, así que no hay que esperar a resolverlo para avisar al siguiente que toque ese objeto. Si la causa está **confirmada**, propón una lección (`lessons/<area>/*.yaml`) con el incidente como evidencia y guarda `ninguna` (o `parcial` si el paliativo cubre algo), **por PR** en el kb-content de la organización. Si es **sospechada**, no: anótalo como pendiente en el hallazgo.
+Sin este paso, el siguiente que tenga el mismo incidente no sabrá que ya hay épica. Propón **por PR** en el kb-content de la organización:
+
+- **Épica nueva:** una lección en `lessons/<area>/*.yaml` con `epica: <CLAVE>`, el incidente en `evidencia`, los objetos en `codigo` y la `guarda` (`ninguna`, o `parcial` si el paliativo cubre algo).
+  - Causa **confirmada**: `causa: confirmada`, con `no_hagas` / `haz_en_cambio` reales.
+  - Causa **sospechada**: `causa: sospechada`; en `no_hagas` / `haz_en_cambio` escribe lo que se sabe hoy o `"por confirmar"`. Nunca una causa inventada.
+- **Repetido:** agrega el incidente a la `evidencia` de la lección existente y actualiza su `costo` (cuántas veces).
+
+Corre `npm run validate` antes del PR.
 
 **Siguiente paso:** ninguno hasta que arquitectura la priorice (quite la etiqueta). Después: agente `planificador` con la épica; parte del `HALLAZGO` y del `DISEÑO PROPUESTO`.

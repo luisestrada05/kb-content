@@ -35,6 +35,7 @@ COPY standards/ ./standards/
 COPY lessons/ ./lessons/
 COPY catalogo/ ./catalogo/
 COPY precedentes/ ./precedentes/
+COPY constitucion/ ./constitucion/
 
 # Init + ingest + embed in one go. If a YAML is malformed or any reference
 # is unknown, ingest doesn't fail (kb-ingest is lenient about edge targets);
@@ -55,7 +56,7 @@ RUN --mount=type=cache,target=/root/.cache/kb-models \
     export KB_EMBED_CACHE_DIR=/root/.cache/kb-models && \
     npx kb-ingest init --db /work/kb.db && \
     npx kb-ingest ingest --db /work/kb.db --plugin ./plugin/ingest.mjs --opt root=./rules --opt vault=./vault --opt standards=./standards --opt lessons=./lessons \
-      --opt catalogo=./catalogo --opt precedentes=./precedentes && \
+      --opt catalogo=./catalogo --opt precedentes=./precedentes --opt constitucion=./constitucion && \
     npx kb-ingest embed --db /work/kb.db
 
 

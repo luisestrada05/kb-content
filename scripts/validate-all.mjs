@@ -29,6 +29,7 @@ import {
   loadPrecedents,
   validatePrecedents,
 } from '@kb/mcp-server/content'
+import * as content from '@kb/mcp-server/content'
 import { loadDecisions, DECISION_RULES } from '../plugin/decisions.mjs'
 import { LAYERS } from '../plugin/layers.mjs'
 
@@ -39,6 +40,7 @@ const STANDARDS_DIR = 'standards'
 const LESSONS_DIR = 'lessons'
 const CATALOG_DIR = 'catalogo'
 const PRECEDENTS_DIR = 'precedentes'
+const CONSTITUTION_DIR = 'constitucion'
 
 function walk(dir) {
   const out = []
@@ -132,6 +134,28 @@ try {
   precedentCheck = { errors: [`YAML inválido en ${PRECEDENTS_DIR}/: ${err.message}`], warnings: [] }
 }
 report(PRECEDENTS_DIR, precedentCheck, precedentFiles.reduce((n, f) => n + f.precedents.length, 0))
+
+if (typeof content.loadConstitution === 'function') {
+  let constitutionFiles = []
+  let constitutionCheck
+  try {
+    constitutionFiles = content.loadConstitution(CONSTITUTION_DIR)
+    const knownRepos = new Set(catalogFiles.flatMap((f) => f.repos.map((r) => r.id)))
+    // Sin repos en el catálogo no se puede comprobar a qué repos apunta cada dominio.
+    constitutionCheck = content.validateConstitution(constitutionFiles, {
+      knownRepos: knownRepos.size > 0 ? knownRepos : undefined,
+    })
+  } catch (err) {
+    constitutionCheck = { errors: [`YAML inválido en ${CONSTITUTION_DIR}/: ${err.message}`], warnings: [] }
+  }
+  report(
+    CONSTITUTION_DIR,
+    constitutionCheck,
+    constitutionFiles.reduce((n, f) => n + f.domains.length + f.principles.length, 0)
+  )
+} else if (existsSync(CONSTITUTION_DIR)) {
+  process.stderr.write(`⚠️  ${CONSTITUTION_DIR}/ sin validar: actualiza @kb/mcp-server\n`)
+}
 
 if (failed > 0) {
   process.stderr.write(`\n🚫 ${failed} file(s) failed validation\n`)

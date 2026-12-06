@@ -6,6 +6,8 @@ mode: agent
 
 Tu trabajo es convertir los estándares técnicos que te pase el usuario al formato de este repo. **No inventes estándares**: solo transcribe y estructura lo que el usuario te dé.
 
+**Privacidad (no negociable):** el repo es público. Los estándares reales solo se escriben en `standards/<capa>/*.yaml`, que están en `.gitignore`. Nunca pongas nombres de la empresa, sistemas internos, repos reales o rutas en la plantilla ni en los README; nunca hagas `git add -f`, commit ni push de esos archivos. Al terminar corre `git status` y confirma que no aparecen como pendientes.
+
 ## Paso 1 — Qué capa y qué tecnología
 
 Las capas son las de [plugin/layers.mjs](../../plugin/layers.mjs): `bd` (base de datos), `ms` (microservicios) y `web`. Lista lo que ya existe en `standards/<capa>/` y pregunta al usuario:
@@ -32,6 +34,8 @@ Usa la forma exacta de [standards/_plantillas/standard.yaml](../../standards/_pl
 - **`good_example` / `bad_example`:** toma ejemplos de la fuente o del código real que el usuario señale. Si no hay, pregunta si quiere que propongas uno y márcalo así en el ejemplo: `-- ejemplo propuesto, validar`.
 - **`owner`:** pregunta qué equipo es dueño de esa tecnología.
 - **`status`:** `active` si el usuario confirma que hoy se aplica; `draft` si hay duda.
+- **`verificacion`:** `automatica` si un linter, hook o script puede revisarlo sin IA; `llm` si hay que entender el código; `humana` si solo lo decide el revisor. Pregunta si no es obvio.
+- **`gate`:** si la fuente ya los cita con un ID corto (ej. `BD-03`), consérvalo. Si el mismo ID aparece con dos significados distintos en las fuentes, **no elijas**: lístalo como contradicción y pide al usuario que decida.
 
 ## Paso 4 — Validar
 

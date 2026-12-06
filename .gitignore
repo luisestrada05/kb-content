@@ -12,3 +12,9 @@ node_modules
 
 # Local-only test seeds (no se publican)
 rules/**/*-extras.yaml
+
+# Contenido interno: se llena en la máquina del responsable y se distribuye
+# por el canal interno. Aquí solo se publican las plantillas.
+constitucion/*.yaml
+standards/*/*.yaml
+!standards/_plantillas/*.yaml

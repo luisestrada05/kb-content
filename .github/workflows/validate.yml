@@ -12,6 +12,7 @@ on:
       - 'lessons/**'
       - 'catalogo/**'
       - 'precedentes/**'
+      - 'constitucion/**'
       - 'plugin/**'
       - 'scripts/validate-all.mjs'
       - 'package*.json'

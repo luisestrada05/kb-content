@@ -25,7 +25,7 @@ Muestra la lista de propuestas y **espera aprobación de cada una**. Usa las pla
 | Qué | Cuándo | Dónde |
 |---|---|---|
 | **Precedente** | Siempre que el cambio resolvió algo que puede repetirse | `precedentes/<area>/*.yaml`, traza `confirmada` con los objetos y el commit de merge |
-| **Decisión** (`DEC-…`, `proposed`) | Por cada `DECISIÓN`/`DESVÍO` que el dev diga que aplica más allá de esta épica, y por cada `[NUEVO — requiere validación]` que quedó en el código | `vault/decisiones/` |
+| **Decisión** (`DEC-…`, `proposed`) | Por cada `DECISIÓN`/`DESVÍO` con `KB: pendiente` (o que el dev diga que aplica más allá de esta épica), con `origen: jira:<ISSUE>#comment-<id>`, y por cada `[NUEVO — requiere validación]` que quedó en el código | `vault/decisiones/` |
 | **Lección** | Si hubo un incidente, una divergencia regla↔código o un `NO CUMPLE` que se repite | `lessons/<area>/*.yaml`, con la evidencia (issue, PR) y su guarda |
 | **Lección de un incidente** | Si la épica vino de `registrar-incidente`: quita `epica` de su lección, pon `causa: confirmada` con la causa real, `no_hagas` / `haz_en_cambio` definitivos y la guarda que dejó el cambio | `lessons/<area>/*.yaml` |
 | **Catálogo** | Objetos nuevos o rutas que el dev tuvo que dar a mano | `catalogo/` |

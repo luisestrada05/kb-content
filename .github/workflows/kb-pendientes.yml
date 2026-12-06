@@ -1,0 +1,75 @@
+name: Pendientes de la KB
+
+# Una vez al día hábil: decisiones de Jira marcadas "KB: pendiente" que aún no
+# tienen nota en vault/decisiones/. Mantiene UNA issue abierta con la lista
+# (etiqueta kb-pendientes) y la cierra cuando queda vacía.
+#
+# Necesita, en el repo de la organización:
+#   secrets: JIRA_URL, JIRA_TOKEN  (y JIRA_EMAIL si es Jira Cloud)
+#   variables: JIRA_PROJECT
+# Sin JIRA_URL / JIRA_TOKEN no hace nada (p. ej. en la base genérica).
+on:
+  schedule:
+    - cron: '17 22 * * 1-5' # UTC; ajústalo a la tarde de tu equipo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: kb-pendientes
+  cancel-in-progress: true
+
+jobs:
+  pendientes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      JIRA_URL: ${{ secrets.JIRA_URL }}
+      JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
+      JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+      JIRA_PROJECT: ${{ vars.JIRA_PROJECT }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: ¿Hay credenciales?
+        id: creds
+        run: |
+          if [ -z "$JIRA_URL" ] || [ -z "$JIRA_TOKEN" ]; then
+            echo "Sin credenciales de Jira: no hay nada que revisar."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.creds.outputs.ok == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.creds.outputs.ok == 'true'
+        with:
+          node-version: '22'
+
+      - name: Buscar pendientes
+        if: steps.creds.outputs.ok == 'true'
+        run: |
+          node scripts/kb-pendientes.mjs --json > pendientes.json
+          node scripts/kb-pendientes.mjs > pendientes.md
+          cat pendientes.md
+
+      - name: Actualizar la issue
+        if: steps.creds.outputs.ok == 'true'
+        run: |
+          gh label create kb-pendientes --color FBCA04 --description "Decisiones de Jira sin nota en la KB" 2>/dev/null || true
+          n=$(node -e "console.log(require('./pendientes.json').length)")
+          issue=$(gh issue list --label kb-pendientes --state open --json number --jq '.[0].number')
+          if [ "$n" = "0" ]; then
+            [ -n "$issue" ] && gh issue close "$issue" --comment "Sin pendientes al $(date -u +%F)."
+            exit 0
+          fi
+          { echo "Actualizado: $(date -u +%F)"; echo; cat pendientes.md; } > cuerpo.md
+          if [ -n "$issue" ]; then
+            gh issue edit "$issue" --title "Pendientes de la KB ($n)" --body-file cuerpo.md
+          else
+            gh issue create --title "Pendientes de la KB ($n)" --label kb-pendientes --body-file cuerpo.md
+          fi

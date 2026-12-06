@@ -33,7 +33,10 @@ Qué se decidió: <la decisión>
 Antes decía: <lo que decía el diseño vigente; "—" si era un pendiente>
 Por qué: <el motivo>
 Impacto: <qué cambia en las sub-tareas, objetos o estimación; "ninguno" si nada>
+KB: pendiente | no aplica
 ```
+
+**`KB:`** — pregunta: *"¿Esta decisión debería aplicar siempre, no solo en esta épica?"* Sí o con duda → `pendiente`; no → `no aplica`. Es lo que revisa cada día `scripts/kb-pendientes.mjs` (y el workflow `Pendientes de la KB`): una `pendiente` sigue en la lista hasta que exista su nota `DEC`.
 
 Por cada sub-tarea afectada en la que **cambie lo que hay que hacer**, propón también:
 - Un comentario corto en la sub-tarea: `DECISIÓN — ver comentario del <AAAA-MM-DD> en la épica <EPICA>: <una línea>`.
@@ -53,6 +56,8 @@ Con el MCP de Atlassian, aplica solo lo aprobado.
 
 ## Paso 5 — ¿Va a la KB?
 
-Pregunta: *"¿Esta decisión debería aplicar siempre, no solo en esta épica?"* Si sí, propón una nota de decisión (`DEC-…`) para `kb-content/vault/decisiones/` **por PR** en el kb-content de la organización.
+Si quedó `KB: pendiente`, propón ya la nota de decisión (`DEC-…`, `proposed`) para `vault/decisiones/` **por PR** en el kb-content de la organización, con `origen: jira:<ISSUE>#comment-<id del comentario publicado>`. Esa cita es la que la saca de la lista de pendientes. Si el dev prefiere hacerlo después, queda en la lista y el prompt `cierre-del-dia` la retoma.
+
+Si al revisarla después resulta que no aplica, no se edita el comentario: se agrega `KB-RESUELTO comment-<id>: no aplica` en la misma issue.
 
 **Siguiente paso:** vuelve a donde estabas. Si una sub-tarea afectada ya tenía especificación y cambió lo que hay que hacer, prompt `especificar-subtarea` para su `ESPECIFICACIÓN v<N+1>`. Si dudas, prompt `que-sigue`.

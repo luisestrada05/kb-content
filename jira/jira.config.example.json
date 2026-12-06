@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "proyecto": {
+    "clave": "PROJ",
+    "url_base": "https://tu-empresa.atlassian.net"
+  },
+  "tipos_issue": {
+    "historia": "Story",
+    "subtarea": "Sub-task",
+    "control_cambios": "Change",
+    "testing": "Test"
+  },
+  "estimacion": {
+    "unidad": "horas",
+    "max_por_subtarea": 8,
+    "qa_porcentaje": 30
+  },
+  "campos_personalizados": {
+    "tipo_actividad": {
+      "id": "customfield_00000",
+      "valores": {
+        "desarrollo": "00000",
+        "pruebas": "00001"
+      }
+    }
+  },
+  "historias_fijas": [
+    {
+      "clave": "analisis",
+      "titulo": "Análisis y diseño",
+      "tipo": "historia",
+      "subtareas": [
+        { "titulo": "Sesión de análisis y refinamiento", "estimado": 4, "tipo_actividad": "desarrollo", "rol": "analisis" }
+      ]
+    },
+    { "clave": "desarrollo", "titulo": "Desarrollo", "tipo": "historia", "subtareas": "desde_diseno" },
+    { "clave": "pruebas", "titulo": "Pruebas unitarias e integrales", "tipo": "historia", "subtareas": "desde_casos_de_prueba" },
+    {
+      "clave": "paquete",
+      "titulo": "Elaboración de paquete",
+      "tipo": "historia",
+      "subtareas": [
+        { "titulo": "Elaboración de paquete de base de datos", "estimado": 4, "tipo_actividad": "desarrollo", "rol": "desarrollo" }
+      ]
+    },
+    { "clave": "control_cambios", "titulo": "Control de cambios", "tipo": "control_cambios", "subtareas": [] },
+    {
+      "clave": "testing_qa",
+      "titulo": "Pruebas en QA",
+      "tipo": "testing",
+      "subtareas": [
+        { "titulo": "Ejecución de pruebas en QA", "estimado": "qa_porcentaje", "tipo_actividad": "pruebas", "rol": "qa" }
+      ]
+    }
+  ],
+  "asignados": {
+    "default": "ACCOUNT_ID_DEL_DESARROLLADOR",
+    "analisis": null,
+    "desarrollo": null,
+    "qa": null
+  }
+}

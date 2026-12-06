@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "epica": "PROJ-100",
+  "diseno": ".kb/tareas/PROJ-100/diseno.md",
+  "estado_diseno": "cerrado",
+  "historias": [
+    {
+      "clave": "analisis",
+      "titulo": "Análisis y diseño",
+      "jira_id": null,
+      "subtareas": [
+        { "titulo": "Sesión de análisis y refinamiento", "estimado": 4, "tipo_actividad": "desarrollo", "rol": "analisis", "jira_id": null }
+      ]
+    },
+    {
+      "clave": "desarrollo",
+      "titulo": "Desarrollo",
+      "jira_id": null,
+      "subtareas": [
+        {
+          "titulo": "Registrar el motivo de cancelación seleccionado por el operador",
+          "estimado": 3,
+          "tipo_actividad": "desarrollo",
+          "rol": "desarrollo",
+          "capa": "bd",
+          "descripcion": {
+            "objetivo": "Guardar el motivo que eligió el operador al cancelar.",
+            "alcance": "Cubre el alta del motivo en el catálogo y su registro al cancelar. No cubre la pantalla de captura ni reportes.",
+            "criterios_aceptacion": [
+              "Al cancelar con un motivo válido, el motivo queda registrado con usuario y fecha",
+              "Si el motivo no existe en el catálogo, la cancelación se rechaza con un error descriptivo"
+            ],
+            "contexto_tecnico": {
+              "objetos": ["sp:EJEMPLO", "table:EJEMPLO"],
+              "restricciones": ["Objeto central con muchos dependientes: preferir componente nuevo"],
+              "kb_ids": ["R-XXX-001"]
+            },
+            "trazabilidad": "Requerimiento §3.1"
+          },
+          "jira_id": null
+        },
+        {
+          "titulo": "Consultar los motivos de cancelación vigentes",
+          "estimado": 2,
+          "tipo_actividad": "desarrollo",
+          "rol": "desarrollo",
+          "capa": "bd",
+          "descripcion": {
+            "objetivo": "Mostrar al operador solo los motivos que puede elegir.",
+            "alcance": "Cubre la consulta de motivos activos del catálogo. No cubre el alta ni la baja de motivos.",
+            "criterios_aceptacion": [
+              "Solo se devuelven motivos con estatus activo",
+              "Si no hay motivos activos, se devuelve una lista vacía sin error"
+            ],
+            "contexto_tecnico": { "objetos": ["table:EJEMPLO"], "restricciones": [], "kb_ids": [] },
+            "trazabilidad": "Requerimiento §3.2"
+          },
+          "jira_id": null
+        }
+      ]
+    },
+    {
+      "clave": "pruebas",
+      "titulo": "Pruebas unitarias e integrales",
+      "jira_id": null,
+      "subtareas": [
+        {
+          "titulo": "Probar el registro del motivo de cancelación",
+          "estimado": 1,
+          "tipo_actividad": "desarrollo",
+          "rol": "desarrollo",
+          "descripcion": {
+            "objetivo": "Comprobar el caso feliz y el caso negativo del registro de motivo.",
+            "alcance": "Cubre los casos de prueba 1 y 2 del diseño en ambiente de desarrollo. No cubre pruebas de QA.",
+            "criterios_aceptacion": [
+              "El caso feliz registra el motivo con usuario y fecha",
+              "El caso negativo devuelve el error esperado sin registrar nada"
+            ],
+            "trazabilidad": "Diseño — casos de prueba 1 y 2"
+          },
+          "jira_id": null
+        }
+      ]
+    },
+    {
+      "clave": "paquete",
+      "titulo": "Elaboración de paquete",
+      "jira_id": null,
+      "subtareas": [
+        { "titulo": "Elaboración de paquete de base de datos", "estimado": 4, "tipo_actividad": "desarrollo", "rol": "desarrollo", "jira_id": null }
+      ]
+    },
+    { "clave": "control_cambios", "titulo": "Control de cambios", "jira_id": null, "subtareas": [] },
+    {
+      "clave": "testing_qa",
+      "titulo": "Pruebas en QA",
+      "jira_id": null,
+      "subtareas": [
+        { "titulo": "Ejecución de pruebas en QA", "estimado": 1.5, "tipo_actividad": "pruebas", "rol": "qa", "jira_id": null }
+      ]
+    }
+  ],
+  "orden_sugerido": ["analisis", "desarrollo", "pruebas", "paquete", "control_cambios", "testing_qa"]
+}

@@ -1,6 +1,6 @@
 ---
 name: planificador
-description: Recibe un requerimiento y lo convierte en un plan contra lo documentado en la KB — impacto en reglas y objetos, conflictos y huecos, diseño, tareas por capa ligadas a la KB, estimación por analogía y, solo con aprobación, las crea en Jira.
+description: Recibe un requerimiento y lo convierte en un plan contra lo documentado en la KB — impacto en reglas y objetos, conflictos y huecos, diseño, tareas por capa ligadas a la KB, estimación por analogía; la publicación en Jira la hace el prompt publicar-en-jira.
 ---
 # Planificador
 
@@ -60,12 +60,9 @@ Al final, suma los rangos de las tareas que sí tienen referencia y lista aparte
 
 ## 6. Crear en Jira 🧑
 
-Solo con aprobación explícita del usuario, después de revisar el plan completo:
-1. Muestra primero exactamente lo que vas a crear: épica, historias o tareas con título, descripción, capa o componente y estimación. Pregunta proyecto, tipo de issue y campos obligatorios si no los sabes.
-2. Crea solo lo aprobado. La descripción de cada issue lleva sus IDs de la KB y sus criterios de aceptación.
-3. Al terminar, lista las claves creadas y anótalas en el archivo del plan.
+No crees issues por tu cuenta. Cuando el usuario dé el plan por cerrado, indícale que lo publique con el prompt `publicar-en-jira` (de kb-content): arma la estructura del equipo, la valida y crea las issues solo con su aprobación.
 
-Si no tienes acceso a Jira, deja el plan listo para copiar y dilo.
+Para que ese paso no tenga que adivinar, deja en el plan, por cada tarea: título funcional, objetivo, alcance (qué cubre y qué no), al menos 2 criterios de aceptación, objetos e IDs de la KB, capa y trazabilidad. Los casos de prueba van en su propia sección.
 
 ## 7. Cierre del plan
 

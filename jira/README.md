@@ -1,0 +1,31 @@
+# Publicación en Jira
+
+Un diseño cerrado se publica en Jira **siempre con la misma estructura**. La estructura la define el equipo una vez; cada desarrollador solo pone sus datos.
+
+| Archivo | Qué es | Dónde vive el real |
+|---|---|---|
+| [`jira.config.example.json`](jira.config.example.json) | Formato de la configuración: proyecto, tipos de issue, campos personalizados, historias fijas, reglas de estimación y asignados | `~/.kb/jira.config.json` (fuera de todo repo) |
+| [`publicacion.example.json`](publicacion.example.json) | Formato de lo que se va a crear para una épica | `.kb/tareas/<EPICA>/jira-publicacion.json` en el repo de código (ignorado por git) |
+
+## ⚠️ Los valores reales no se publican
+
+Este repo es público. Aquí solo hay ejemplos con valores ficticios (`PROJ`, `customfield_00000`…). La configuración real la reparte el responsable del equipo por el canal interno; cada desarrollador la guarda en `~/.kb/jira.config.json` y llena solo la sección `asignados` con su accountId.
+
+## Cómo se usa
+
+1. **Una vez por persona:** guardar la config del equipo en `~/.kb/jira.config.json` y validarla:
+   ```bash
+   node scripts/jira-validar.mjs config
+   ```
+2. **Por épica:** con el diseño cerrado, en Copilot ejecutar el prompt [`publicar-en-jira`](../.github/prompts/publicar-en-jira.prompt.md). Arma el archivo de publicación, lo valida, te muestra lo que va a crear y solo con tu aprobación lo publica.
+
+## Qué valida `scripts/jira-validar.mjs`
+
+- Que la config y la publicación no tengan campos de más ni de menos.
+- Que estén **todas** las historias fijas de la config.
+- Estimado de cada sub-tarea: número > 0 y ≤ `max_por_subtarea`.
+- QA = `qa_porcentaje` de la suma de desarrollo.
+- Descripción completa: objetivo, alcance detallado (distinto del objetivo), ≥ 2 criterios de aceptación y trazabilidad.
+- Avisa si un título parece técnico (nombres de SP o tabla, SQL, archivos).
+
+Cada `jira_id` se llena al crear la issue: si la publicación se interrumpe, al repetirla se salta lo ya creado y no se duplica nada.

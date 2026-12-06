@@ -50,7 +50,7 @@ Con el MCP de Atlassian, usando **exactamente** los formatos de abajo (no cambie
 
 La épica se lee así: **la descripción cuenta la historia** (qué hace hoy el sistema y qué se busca resolver) y **los comentarios llevan el diseño y su evolución**, en orden cronológico, con autor y fecha que pone Jira.
 
-1. Escribe la descripción de la épica con la **Plantilla de narrativa**.
+1. Escribe la descripción de la épica con la **Plantilla de narrativa**. Si la épica ya tiene narrativa (p. ej. vino de `registrar-incidente`), no la reescribas: solo actualiza el `Estado` de su sección `Origen` a `priorizada` y completa lo que diga "por definir", con aprobación. En el `DISEÑO v1` agrega bajo el encabezado: `Parte de: DISEÑO PROPUESTO del <AAAA-MM-DD>` (o `HALLAZGO`), y qué cambió respecto a la propuesta.
 2. Crea las historias y sus sub-tareas en el orden de `orden_sugerido`, con los **Títulos** y la **Plantilla de sub-tarea**. De la config: `proyecto.clave`, `tipos_issue`, `campos_personalizados.tipo_actividad` (id y valor según `tipo_actividad`) y el asignado del `rol` (si es `null`, usa `default`).
 3. **Después de cada issue creada**, escribe su clave en el `jira_id` correspondiente del archivo. Si se interrumpe, al volver a correr **salta lo que ya tiene `jira_id`**: nunca dupliques issues.
 4. Con todas las claves ya creadas, publica el diseño como **comentario** de la épica con la **Plantilla de comentario de diseño** (`DISEÑO v1`).

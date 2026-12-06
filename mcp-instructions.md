@@ -28,6 +28,8 @@ Al revisar un PR, arma la lista ANTES de leer el diff y cierra cada punto con ev
 - Estándares de cada capa tocada, la especificación de la sub-tarea (`ESPECIFICACIÓN vN` en Jira), las lecciones y los "No significa" de los objetos tocados.
 - Cada punto: CUMPLE, NO CUMPLE, SIN EVIDENCIA, NO APLICA o HUMANO, con `archivo:línea` o la salida del comando. Lo que no se pudo probar no se aprueba. El veredicto vale solo para el commit revisado.
 
+Épicas que salen de un incidente y esperan priorización: prompt `registrar-incidente` (descripción + comentarios `HALLAZGO` / `DISEÑO PROPUESTO`, sin historias ni estimación). Un `DISEÑO PROPUESTO` no está aprobado.
+
 Flujo: planificador → publicar-en-jira → especificar-subtarea → implementador → revisor-pr → cerrar-tarea (o via-rapida para cambios chicos). Si no sabes en qué paso va una épica, el prompt `que-sigue` lo deduce de los comentarios de Jira (`DISEÑO`, `ESPECIFICACIÓN`, `DECISIÓN`, `VEREDICTO`, `CIERRE`).
 
 Transparencia — cada afirmación de tu plan o tu respuesta lleva su fuente:

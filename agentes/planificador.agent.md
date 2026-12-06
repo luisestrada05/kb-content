@@ -12,7 +12,7 @@ El plan se va escribiendo en un archivo markdown, una sección por etapa: `plane
 
 ## 1. Entender
 
-Lee el requerimiento (texto, PRD o épica de Jira). Escribe:
+Lee el requerimiento (texto, PRD o épica de Jira). Si la épica viene del carril de incidentes (prompt `registrar-incidente`), tus insumos son su descripción y todos sus `HALLAZGO` y `DISEÑO PROPUESTO`: el diseño propuesto es un punto de partida, no está aprobado; contrástalo con la KB como cualquier otra idea y responde sus "Dudas para arquitectura". Si todavía tiene la etiqueta de pendiente de priorización, detente y avisa. Escribe:
 - Resumen en 3–5 líneas, con las palabras del negocio.
 - Entidades y eventos del negocio que menciona (comercio, diferido, alta, cobro…).
 - **Preguntas abiertas**: lo ambiguo o lo que falta para poder planear. No las respondas tú.

@@ -18,6 +18,7 @@ En esta base genérica solo hay ejemplos ficticios (`PROJ`, `customfield_00000`�
    node scripts/jira-validar.mjs config
    ```
 2. **Por épica:** con el diseño cerrado, en Copilot ejecutar el prompt [`publicar-en-jira`](../.github/prompts/publicar-en-jira.prompt.md). Arma el archivo de publicación, lo valida, te muestra lo que va a crear y solo con tu aprobación lo publica.
+3. **Épica que sale de un incidente y espera priorización:** prompt [`registrar-incidente`](../.github/prompts/registrar-incidente.prompt.md). Crea solo la épica (narrativa + comentarios `HALLAZGO` / `DISEÑO PROPUESTO`) con la etiqueta `etiquetas.pendiente_priorizacion` de la config; arquitectura la quita al priorizar y entonces sigue el paso 2.
 
 ## Qué valida `scripts/jira-validar.mjs`
 

@@ -3,7 +3,11 @@
 Del requerimiento al cierre. Cada paso es un **prompt** (`.github/prompts/`) o un **agente** (`agentes/`); cada uno termina diciendo cuál sigue, y si te pierdes, el prompt [`que-sigue`](.github/prompts/que-sigue.prompt.md) lo lee de Jira.
 
 ```
-requerimiento
+incidente ──► registrar-incidente ──► (espera priorización de arquitectura) ──┐
+              (narrativa, HALLAZGO,                                         │
+               DISEÑO PROPUESTO)                                            │
+                                                                            ▼
+requerimiento ◄──────────────────────────────────────────────────────────────┘
    │
    ├── ¿cambio chico? ──► via-rapida ─────────────────────────────┐
    │                      (diseño + especificación en 1 comentario) │
@@ -31,6 +35,7 @@ planificador ──► publicar-en-jira ──► especificar-subtarea ───
 
 | Paso | Qué deja escrito | Dónde |
 |---|---|---|
+| `registrar-incidente` | Narrativa con `Origen`, `HALLAZGO`, `DISEÑO PROPUESTO` y la etiqueta de pendiente de priorización | Épica en Jira |
 | `planificador` | Plan con impacto, diseño, actividades y estimación | Chat / `.kb/tareas/<EPICA>/` |
 | `publicar-en-jira` | Narrativa, `DISEÑO v1`, historias y sub-tareas | Épica en Jira |
 | `via-rapida` | `ESPECIFICACIÓN v1 (vía rápida)` | Issue en Jira |
@@ -40,6 +45,6 @@ planificador ──► publicar-en-jira ──► especificar-subtarea ───
 | `revisor-pr` | `VEREDICTO` (por commit) | PR o sub-tarea, si el dev lo pide |
 | `cerrar-tarea` | `CIERRE` y PR al kb-content | Épica en Jira / kb-content |
 
-**El estado vive en Jira.** Los encabezados fijos (`DISEÑO`, `ESPECIFICACIÓN`, `DECISIÓN`, `VEREDICTO`, `CIERRE`) son los que lee `que-sigue`. `.kb/tareas/<CLAVE>/estado.md` es una copia local de cada dev (no se versiona); si no coincide con Jira, manda Jira.
+**El estado vive en Jira.** Los encabezados fijos (`HALLAZGO`, `DISEÑO PROPUESTO`, `DISEÑO`, `ESPECIFICACIÓN`, `DECISIÓN`, `VEREDICTO`, `CIERRE`) son los que lee `que-sigue`, junto con la etiqueta de pendiente de priorización: mientras la tenga, la épica espera a arquitectura. `.kb/tareas/<CLAVE>/estado.md` es una copia local de cada dev (no se versiona); si no coincide con Jira, manda Jira.
 
 **Lo que nunca se salta**, ni en la vía rápida: buscar en la KB si ya se resolvió, leer el estado real del objeto y la aprobación del dev antes de publicar o tocar código.

@@ -47,8 +47,16 @@ function soloClaves(obj, permitidas, donde) {
 
 function validarConfig(c) {
   if (!esObj(c)) return err('config: debe ser un objeto')
-  soloClaves(c, ['version', 'proyecto', 'tipos_issue', 'estimacion', 'campos_personalizados', 'historias_fijas', 'asignados'], 'config')
+  soloClaves(c, ['version', 'proyecto', 'tipos_issue', 'estimacion', 'campos_personalizados', 'historias_fijas', 'asignados', 'etiquetas'], 'config')
   if (c.version !== 1) err('config.version: debe ser 1')
+  if (c.etiquetas !== undefined) {
+    if (!esObj(c.etiquetas)) err('config.etiquetas: debe ser un objeto')
+    else {
+      soloClaves(c.etiquetas, ['pendiente_priorizacion'], 'config.etiquetas')
+      const e = c.etiquetas.pendiente_priorizacion
+      if (e !== undefined && (!esTexto(e) || /\s/.test(e))) err('config.etiquetas.pendiente_priorizacion: texto sin espacios (Jira no acepta espacios en etiquetas)')
+    }
+  }
 
   if (!esObj(c.proyecto) || !esTexto(c.proyecto.clave)) err('config.proyecto.clave: obligatorio')
   if (!esObj(c.tipos_issue)) err('config.tipos_issue: obligatorio')

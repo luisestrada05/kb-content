@@ -30,26 +30,56 @@
       "titulo": "Análisis y diseño",
       "tipo": "historia",
       "subtareas": [
-        { "titulo": "Sesión de análisis y refinamiento", "estimado": 4, "tipo_actividad": "desarrollo", "rol": "analisis" }
+        {
+          "titulo": "Sesión de análisis y refinamiento",
+          "estimado": 4,
+          "tipo_actividad": "desarrollo",
+          "rol": "analisis"
+        }
       ]
     },
-    { "clave": "desarrollo", "titulo": "Desarrollo", "tipo": "historia", "subtareas": "desde_diseno" },
-    { "clave": "pruebas", "titulo": "Pruebas unitarias e integrales", "tipo": "historia", "subtareas": "desde_casos_de_prueba" },
+    {
+      "clave": "desarrollo",
+      "titulo": "Desarrollo",
+      "tipo": "historia",
+      "subtareas": "desde_diseno"
+    },
+    {
+      "clave": "pruebas",
+      "titulo": "Pruebas unitarias e integrales",
+      "tipo": "historia",
+      "subtareas": "desde_casos_de_prueba"
+    },
     {
       "clave": "paquete",
       "titulo": "Elaboración de paquete",
       "tipo": "historia",
       "subtareas": [
-        { "titulo": "Elaboración de paquete de base de datos", "estimado": 4, "tipo_actividad": "desarrollo", "rol": "desarrollo" }
+        {
+          "titulo": "Elaboración de paquete de base de datos",
+          "estimado": 4,
+          "tipo_actividad": "desarrollo",
+          "rol": "desarrollo"
+        }
       ]
     },
-    { "clave": "control_cambios", "titulo": "Control de cambios", "tipo": "control_cambios", "subtareas": [] },
+    {
+      "clave": "control_cambios",
+      "titulo": "Control de cambios",
+      "tipo": "control_cambios",
+      "subtareas": []
+    },
     {
       "clave": "testing_qa",
       "titulo": "Pruebas en QA",
       "tipo": "testing",
       "subtareas": [
-        { "titulo": "Ejecución de pruebas en QA", "estimado": "qa_porcentaje", "tipo_actividad": "pruebas", "rol": "qa" }
+        {
+          "titulo": "Ejecución de pruebas en QA",
+          "estimado": "qa_porcentaje",
+          "tipo_actividad": "pruebas",
+          "rol": "qa"
+        }
       ]
     }
   ],
@@ -58,5 +88,8 @@
     "analisis": null,
     "desarrollo": null,
     "qa": null
+  },
+  "etiquetas": {
+    "pendiente_priorizacion": "pendiente-priorizacion"
   }
 }

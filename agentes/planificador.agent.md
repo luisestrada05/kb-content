@@ -84,3 +84,5 @@ Cada afirmación lleva su fuente:
 | `[sin referencia — estimar con el equipo]` | No hay con qué estimar |
 
 Es válido proponer algo nuevo; no lo es presentarlo como si estuviera respaldado.
+
+**Siguiente paso:** prompt `publicar-en-jira` con este plan. Si el cambio resultó chico (una capa, 3 objetos o menos, sin otro dominio), propón en cambio el prompt `via-rapida`. Mapa completo: [FLUJO.md](../FLUJO.md).

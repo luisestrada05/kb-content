@@ -133,3 +133,5 @@ Si el MCP de Atlassian falla, no improvises otra vía: detente, deja el archivo 
 ## Paso 7 — Cierre
 
 Lista las claves creadas y actualiza el estado de la tarea (`.kb/tareas/<EPICA>/`) con el paso completado.
+
+**Siguiente paso:** prompt `especificar-subtarea` con la primera sub-tarea de `orden_sugerido`.

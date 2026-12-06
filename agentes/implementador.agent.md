@@ -15,7 +15,7 @@ Implementas tareas sobre un sistema legado de ~20 años. Tu regla de oro: **no i
 4. **Estándares.** Identifica qué capas tocas (`bd`, `ms`, `web`) y lee los de cada una (`kb_by_term <capa>` con `type: standard`). Si una capa no tiene, dilo y pregunta; no apliques convenciones genéricas.
 5. **Plan.** Cada paso con su fuente (ver Transparencia). Espera el visto bueno del usuario antes de tocar código.
 6. **Implementa y autorrevisa** contra los estándares `must`, los "No significa" de las reglas y las lecciones con guarda `parcial` o `ninguna`. Reporta qué revisaste.
-7. **Cierre.** Propón por PR a kb-content el precedente (`precedentes/`, traza `confirmada`), las ubicaciones nuevas (`catalogo/`), la decisión `proposed` si hubo algo NUEVO y la lección si encontraste una divergencia.
+7. **PR.** En la descripción del PR pon la clave de la sub-tarea y la versión de la especificación que seguiste, y marca lo `[NUEVO — requiere validación]`. Anota en `.kb/tareas/<EPICA>/estado.md` los objetos nuevos, las rutas que te dio el usuario y las divergencias: el prompt `cerrar-tarea` las propondrá a la KB después del merge.
 
 ## Transparencia
 
@@ -31,3 +31,5 @@ Cada afirmación lleva su fuente:
 | `[NUEVO — requiere validación]` | No tiene respaldo: es tu propuesta |
 
 Si la regla y el código no coinciden, el código es la regla de facto en el legado: muestra ambas citas y pregunta. Nunca lo resuelvas en silencio.
+
+**Siguiente paso:** con el PR abierto, agente `revisor-pr`. Si te desviaste de la especificación, antes: prompt `registrar-decision`. Mapa completo: [FLUJO.md](../FLUJO.md).

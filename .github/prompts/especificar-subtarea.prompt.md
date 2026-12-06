@@ -98,3 +98,5 @@ Muéstrala al usuario y **espera aprobación** antes de publicarla.
 Con el MCP de Atlassian, agrégala como **comentario** de la sub-tarea. Nunca edites una especificación publicada: si cambia, publica `ESPECIFICACIÓN v2` con la primera línea `Reemplaza a v1: <qué cambió y por qué>`. Si el cambio contradice el diseño de la épica, regístralo también con el prompt `registrar-decision`.
 
 Guarda en el estado local de la tarea (`.kb/tareas/<EPICA>/`) que la sub-tarea quedó especificada.
+
+**Siguiente paso:** agente `implementador` con la sub-tarea `<CLAVE>`.

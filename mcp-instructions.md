@@ -21,7 +21,14 @@ Al implementar una tarea, en este orden:
 2. Confirma en el código. Para cada regla y precedente en que te vas a apoyar, ve a sus objetos: `kb_get <objeto>` da repo y ruta. La ruta local del repo está en `~/.kb/repos-locales.yaml`; si no está ahí o el objeto no está en el catálogo, PREGUNTA al usuario la ruta (no la adivines ni busques en todo el disco) y guárdala en ese archivo. Lee el objeto (si tu cliente puede, delega en el agente `verificador` para no llenar tu contexto) y reporta por cada una: CONFIRMADA, DIVERGE o NO ENCONTRADA, con `archivo:línea`.
 3. Lee los estándares de cada capa que vas a tocar: `kb_by_term <capa>` con `type: standard`.
 4. Propón el plan, implementa y haz una autorrevisión contra los estándares `must`, los "No significa" y las lecciones con guarda `parcial` o `ninguna`.
-5. Al cerrar, propón por PR a kb-content: el precedente (`precedentes/<area>/*.yaml`, traza `confirmada` con los objetos que tocaste), las ubicaciones que el usuario te dio (`catalogo/`) y, si hubo una decisión nueva, su nota `proposed` en `vault/decisiones/`. Una DIVERGENCIA encontrada se propone como lección o como `no_significa` de la regla.
+5. Al cerrar (después del merge; el prompt `cerrar-tarea` lo guía), propón por PR a kb-content: el precedente (`precedentes/<area>/*.yaml`, traza `confirmada` con los objetos que tocaste), las ubicaciones que el usuario te dio (`catalogo/`) y, si hubo una decisión nueva, su nota `proposed` en `vault/decisiones/`. Una DIVERGENCIA encontrada se propone como lección o como `no_significa` de la regla.
+
+Al revisar un PR, arma la lista ANTES de leer el diff y cierra cada punto con evidencia:
+- Dominios y principios: `kb_by_term constitucion` (tipos `domain` y `principle`); `kb_context repo:<repo>` dice qué dominio es dueño del repo. Un objeto que cae en el `responsable_de` de otro dominio se reporta siempre.
+- Estándares de cada capa tocada, la especificación de la sub-tarea (`ESPECIFICACIÓN vN` en Jira), las lecciones y los "No significa" de los objetos tocados.
+- Cada punto: CUMPLE, NO CUMPLE, SIN EVIDENCIA, NO APLICA o HUMANO, con `archivo:línea` o la salida del comando. Lo que no se pudo probar no se aprueba. El veredicto vale solo para el commit revisado.
+
+Flujo: planificador → publicar-en-jira → especificar-subtarea → implementador → revisor-pr → cerrar-tarea (o via-rapida para cambios chicos). Si no sabes en qué paso va una épica, el prompt `que-sigue` lo deduce de los comentarios de Jira (`DISEÑO`, `ESPECIFICACIÓN`, `DECISIÓN`, `VEREDICTO`, `CIERRE`).
 
 Transparencia — cada afirmación de tu plan o tu respuesta lleva su fuente:
 - `[precedente P-…]` así se hizo antes · `[regla R-…]` / `[estándar STD-…]` lo exige algo documentado · `[lección L-…]` evita un error que ya pasó · `[código archivo:línea]` lo leíste en el código.

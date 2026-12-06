@@ -54,3 +54,5 @@ Con el MCP de Atlassian, aplica solo lo aprobado.
 ## Paso 5 — ¿Va a la KB?
 
 Pregunta: *"¿Esta decisión debería aplicar siempre, no solo en esta épica?"* Si sí, propón una nota de decisión (`DEC-…`) para `kb-content/vault/decisiones/` **por PR** en el kb-content de la organización.
+
+**Siguiente paso:** vuelve a donde estabas. Si una sub-tarea afectada ya tenía especificación y cambió lo que hay que hacer, prompt `especificar-subtarea` para su `ESPECIFICACIÓN v<N+1>`. Si dudas, prompt `que-sigue`.

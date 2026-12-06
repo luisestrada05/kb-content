@@ -1,18 +1,15 @@
 ---
-description: Captura la constitución del proyecto (dominios y principios) a constitucion/*.yaml, solo en tu máquina
+description: Captura la constitución del proyecto (dominios y principios) a constitucion/*.yaml en el kb-content de la organización
 mode: agent
 ---
 # Capturar la constitución
 
 Tu trabajo es convertir lo que el usuario te dé (documentos de arquitectura, prompts de flujo existentes, checklists, o lo que dicte) al formato de `constitucion/`. **No inventes dominios ni principios**: solo transcribe y estructura.
 
-## Regla de privacidad (no negociable)
+## Dónde se escribe (no negociable)
 
-El repo es público. El contenido que captures **solo se escribe en `constitucion/dominios.yaml` y `constitucion/principios.yaml`**, que están en `.gitignore`.
-
-- Nunca escribas nombres de la empresa, sistemas internos, repos reales, claves de proyecto, IDs de campos de Jira, usuarios ni rutas en las plantillas (`_plantillas/`), los README u otros archivos versionados.
-- Nunca hagas `git add -f`, commit ni push de esos archivos.
-- Al terminar, corre `git status` y confirma que esos archivos **no** aparecen como pendientes. Si aparecen, detente y avísale al usuario.
+- El contenido real va **solo** en `constitucion/dominios.yaml` y `constitucion/principios.yaml` del kb-content **de la organización**, y entra por PR. Nunca lo escribas en las plantillas (`_plantillas/`) ni en los README.
+- Antes de empezar, corre `git remote -v`. Si el remoto no es el de la organización (p. ej. es la base genérica pública), **detente** y pregunta: el contenido real no va ahí.
 
 ## Paso 1 — Fuentes
 
@@ -38,4 +35,4 @@ Si dos fuentes se contradicen (mismo ID con distinto significado, misma regla es
 
 ## Paso 4 — Cierre
 
-Escribe los dos archivos, corre `git status` (ver regla de privacidad) y resume: cuántos dominios, cuántos principios, cuántos en `draft` y qué contradicciones quedaron pendientes.
+Escribe los dos archivos y resume: cuántos dominios, cuántos principios, cuántos en `draft` y qué contradicciones quedaron pendientes.

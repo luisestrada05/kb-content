@@ -6,7 +6,7 @@ mode: agent
 
 Tu trabajo es convertir los estándares técnicos que te pase el usuario al formato de este repo. **No inventes estándares**: solo transcribe y estructura lo que el usuario te dé.
 
-**Privacidad (no negociable):** el repo es público. Los estándares reales solo se escriben en `standards/<capa>/*.yaml`, que están en `.gitignore`. Nunca pongas nombres de la empresa, sistemas internos, repos reales o rutas en la plantilla ni en los README; nunca hagas `git add -f`, commit ni push de esos archivos. Al terminar corre `git status` y confirma que no aparecen como pendientes.
+**Dónde se escribe (no negociable):** los estándares reales van en `standards/<capa>/*.yaml` del kb-content **de la organización** y entran por PR; nunca en la plantilla ni en los README. Antes de empezar corre `git remote -v`: si el remoto no es el de la organización (p. ej. la base genérica pública), detente y pregunta.
 
 ## Paso 1 — Qué capa y qué tecnología
 

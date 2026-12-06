@@ -7,9 +7,9 @@ Un diseño cerrado se publica en Jira **siempre con la misma estructura**. La es
 | [`jira.config.example.json`](jira.config.example.json) | Formato de la configuración: proyecto, tipos de issue, campos personalizados, historias fijas, reglas de estimación y asignados | `~/.kb/jira.config.json` (fuera de todo repo) |
 | [`publicacion.example.json`](publicacion.example.json) | Formato de lo que se va a crear para una épica | `.kb/tareas/<EPICA>/jira-publicacion.json` en el repo de código (ignorado por git) |
 
-## ⚠️ Los valores reales no se publican
+## Valores reales
 
-Este repo es público. Aquí solo hay ejemplos con valores ficticios (`PROJ`, `customfield_00000`…). La configuración real la reparte el responsable del equipo por el canal interno; cada desarrollador la guarda en `~/.kb/jira.config.json` y llena solo la sección `asignados` con su accountId.
+En esta base genérica solo hay ejemplos ficticios (`PROJ`, `customfield_00000`…). La configuración del equipo (proyecto, campos, historias fijas) puede vivir en el kb-content de la organización; cada desarrollador la copia a `~/.kb/jira.config.json` y llena solo la sección `asignados` con su accountId, que es personal y no se versiona.
 
 ## Cómo se usa
 

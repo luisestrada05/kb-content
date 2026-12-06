@@ -53,4 +53,4 @@ Con el MCP de Atlassian, aplica solo lo aprobado.
 
 ## Paso 5 — ¿Va a la KB?
 
-Pregunta: *"¿Esta decisión debería aplicar siempre, no solo en esta épica?"* Si sí, propón una nota de decisión (`DEC-…`) para `kb-content/vault/decisiones/` **por PR**, sin datos internos en el repo público.
+Pregunta: *"¿Esta decisión debería aplicar siempre, no solo en esta épica?"* Si sí, propón una nota de decisión (`DEC-…`) para `kb-content/vault/decisiones/` **por PR** en el kb-content de la organización.

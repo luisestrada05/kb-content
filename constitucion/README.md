@@ -14,8 +14,8 @@ La usan:
 | `constitucion/dominios.yaml` | Dominios, repos de cada uno, de qué es responsable y de qué no | [`_plantillas/dominios.yaml`](_plantillas/dominios.yaml) |
 | `constitucion/principios.yaml` | Principios de arquitectura con severidad y cómo se verifican | [`_plantillas/principios.yaml`](_plantillas/principios.yaml) |
 
-## ⚠️ El contenido real no se publica en este repo
+## Plantilla genérica y contenido real
 
-Este repo es público. Aquí solo viven **las plantillas y el formato**. Los archivos reales (`constitucion/*.yaml`) están en `.gitignore`: se llenan en la máquina del responsable con el prompt [`capturar-constitucion`](../.github/prompts/capturar-constitucion.prompt.md) y se distribuyen al equipo por el canal interno.
+Este repo es la **base genérica**: plantillas y formato, con nombres de ejemplo. El contenido real (`constitucion/dominios.yaml`, `constitucion/principios.yaml`) vive en el kb-content **de la organización** y entra por PR, como las reglas. Se captura con el prompt [`capturar-constitucion`](../.github/prompts/capturar-constitucion.prompt.md).
 
-No escribas en las plantillas nombres de la empresa, de sistemas internos, de repos reales, claves de proyecto ni rutas de tu máquina.
+En las plantillas no van nombres de la empresa, sistemas internos, repos reales, claves de proyecto ni rutas de tu máquina.

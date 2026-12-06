@@ -24,6 +24,7 @@ Arma la lista **antes** de leer el código, para no revisar solo lo que salta a 
 | Especificación | `ESPECIFICACIÓN vN` | Cada criterio de aceptación, los casos borde, el rollback y los objetos previstos |
 | Lecciones | `kb_by_term <objeto>` con `type: lesson` | Cada lección de los objetos tocados |
 | Reglas | `kb_by_term <objeto>` con `type: rule` | Los "No significa" de las reglas de esos objetos |
+| Narrativas | `kb_by_term <objeto>` con `type: narrative` | Por cada narrativa que pasa por un objeto tocado: ¿el cambio altera lo que dice su paso? Si sí, `advertencia` "actualizar N-…" para `cerrar-tarea`; nunca bloquea |
 
 Cada punto queda con un ID (`CONST-…`, `STD-…`, `CA-1`, `L-…`, `R-…`), su severidad (`bloqueante` / `advertencia`) y su **forma de verificarlo**:
 

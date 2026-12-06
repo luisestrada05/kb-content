@@ -1,0 +1,35 @@
+# Plantilla — copia a narrativas/<area>/<flujo>.yaml
+# Una narrativa = UN flujo técnico de punta a punta: dónde nace, por qué objetos
+# pasa en orden, qué reglas valida cada paso y dónde termina.
+# Los pasos nombran su objeto: así, quien toque ese objeto ve esta narrativa
+# (kb_by_term <objeto>) y sabe que debe revisarla.
+metadata:
+  area: area-a                  # OBLIGATORIO — dominio o área
+
+narrativas:
+  - id: N-XXX-001               # OBLIGATORIO — N-<ÁREA>-NNN
+    titulo: "Flujo completo de <algo>"
+    resumen: "2-4 líneas: qué resuelve este flujo y para quién"
+    nace_en: "Qué lo dispara: pantalla, servicio, batch, archivo…"
+    termina_en: "Cómo queda todo cuando el flujo terminó bien"
+    pasos:                      # en orden; uno por objeto
+      - objeto: sp:SP_INICIO    # <tipo>:<nombre> como en el catálogo (sp:, table:, code:)
+        capa: bd                # bd | ms | web
+        que_hace: "Qué hace en este flujo (no todo lo que hace el SP)"
+        reglas: [R-XXX-001]     # opcional — reglas que valida aquí (por ID, sin copiarlas)
+        lecciones: []           # opcional — lo que ya se rompió en este paso
+        nota: "Ramas, condiciones, lo fácil de malinterpretar"   # opcional
+        fuente: codigo          # codigo | entrevista | documento
+      - objeto: sp:SP_SIGUIENTE
+        capa: bd
+        que_hace: "…"
+        fuente: entrevista      # lo dijo alguien; el verificador lo confirma después
+    limites:                    # opcional — dónde termina este flujo y empieza otro dominio
+      - "La cobranza no es de este flujo: ver N-XXX-002"
+    relacionadas: []            # opcional — IDs de otras narrativas
+    owner: equipo-a             # OBLIGATORIO — quién responde por ella
+    verificado: 2026-01-01      # OBLIGATORIO — última vez que alguien recorrió los pasos en el código
+    fuentes:                    # opcional — de dónde salió
+      - "entrevista: <quién>, <fecha>"
+    terminos: []                # opcional — palabras con que la gente lo busca
+    status: draft               # draft | active | obsolete

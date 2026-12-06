@@ -40,7 +40,7 @@ function dirOption(ctx, key, fallback) {
 export default {
   name: 'kb-content',
   description:
-    'Reglas, decisiones, estándares, lecciones, catálogo, precedentes y constitución (--opt root=, vault=, standards=, lessons=, catalogo=, precedentes=, constitucion=)',
+    'Reglas, decisiones, estándares, lecciones, catálogo, precedentes, constitución y narrativas (--opt root=, vault=, standards=, lessons=, catalogo=, precedentes=, constitucion=, narrativas=)',
 
   async run(ctx) {
     const files = findYamlFiles(dirOption(ctx, 'root', 'rules'))
@@ -73,13 +73,30 @@ export default {
       ctx.log('motor sin soporte de constitución: actualiza @kb/mcp-server para ingerir constitucion/')
     }
 
+    // Las narrativas al final: enlazan a reglas, lecciones y objetos ya creados.
+    let narratives = { narratives: 0, edges: 0 }
+    if (typeof content.ingestNarratives === 'function') {
+      narratives = content.ingestNarratives(
+        ctx,
+        content.loadNarratives(dirOption(ctx, 'narrativas', 'narrativas'))
+      )
+    } else {
+      ctx.log('motor sin soporte de narrativas: actualiza @kb/mcp-server para ingerir narrativas/')
+    }
+
     const edges =
-      rules.edges + standards.edges + lessons.edges + catalog.edges + precedents.edges + constitution.edges
+      rules.edges +
+      standards.edges +
+      lessons.edges +
+      catalog.edges +
+      precedents.edges +
+      constitution.edges +
+      narratives.edges
     ctx.log(
       `ingested ${rules.rules} rules, ${decisions.size} decisions, ${standards.standards} standards, ` +
         `${lessons.lessons} lessons, ${catalog.components} components in ${catalog.repos} repos, ` +
         `${precedents.precedents} precedents, ${constitution.domains} domains, ` +
-        `${constitution.principles} principles, ${edges} edges`
+        `${constitution.principles} principles, ${narratives.narratives} narratives, ${edges} edges`
     )
   },
 }

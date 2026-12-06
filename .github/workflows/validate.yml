@@ -13,6 +13,7 @@ on:
       - 'catalogo/**'
       - 'precedentes/**'
       - 'constitucion/**'
+      - 'narrativas/**'
       - 'plugin/**'
       - 'scripts/validate-all.mjs'
       - 'package*.json'

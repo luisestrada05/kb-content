@@ -5,6 +5,7 @@ Cuándo consultarla — ANTES de diseñar, implementar, revisar o analizar un in
 - Por el evento o el tema: `kb_by_term` con la palabra clave en minúsculas y SIN acentos (`alta_diferido`, `diferidos`).
 - Por texto libre: `kb_find "<texto>"` (sin guiones en la consulta: hoy rompen la búsqueda). Busca por significado, no solo por palabras.
 - Antes de actuar sobre algo: `kb_context <id>` (p. ej. `kb_context sp:DIVVAL`, `kb_context decision:DEC-DIF-001`). En una sola llamada trae el body completo, lo que apunta y lo que lo apunta (excepciones, decisiones, lo que depende de él). Prefiérelo a `kb_get` + `kb_related`.
+- El flujo completo: `kb_by_term <objeto>` con `type: narrative` devuelve las narrativas que pasan por ese objeto (nace en → pasos → termina en). Léela antes de cambiar un paso; un paso "según entrevista, sin confirmar en el código" no es un hecho. Si tu cambio altera un paso, dilo: la narrativa se actualiza al cerrar.
 - Dónde vive un objeto: `kb_get sp:DIVVAL` trae `Ubicación: <repo>/<ruta>` si está en el catálogo.
 - Estándares: `kb_by_term <capa>` con `type: standard` (`bd`, `ms`, `web`) por cada capa que toque la tarea. Si una capa no tiene ninguno, dilo y pide al usuario las convenciones de su equipo; no apliques convenciones genéricas como si fueran las de la casa.
 

@@ -47,6 +47,10 @@ planificador ──► publicar-en-jira ──► especificar-subtarea ───
 
 **El estado vive en Jira.** Los encabezados fijos (`HALLAZGO`, `DISEÑO PROPUESTO`, `DISEÑO`, `ESPECIFICACIÓN`, `DECISIÓN`, `VEREDICTO`, `CIERRE`) son los que lee `que-sigue`, junto con la etiqueta de pendiente de priorización: mientras la tenga, la épica espera a arquitectura. `.kb/tareas/<CLAVE>/estado.md` es una copia local de cada dev (no se versiona); si no coincide con Jira, manda Jira.
 
+## Conocimiento de fondo
+
+Prompt [`documentar-flujo`](.github/prompts/documentar-flujo.prompt.md): narrativas de flujos técnicos de punta a punta (`narrativas/`). El agente arma el borrador desde el código y la entrevista con un experto cubre solo lo que el código no dice. Se mantienen vigentes porque cada paso nombra su objeto: el `revisor-pr` avisa cuando un PR toca un paso y `cerrar-tarea` propone actualizarla.
+
 ## Todos los días
 
 Prompt [`cierre-del-dia`](.github/prompts/cierre-del-dia.prompt.md), unos cinco minutos: junta lo que pasó desde el último cierre, pregunta qué aprendiste, qué salió mal y qué decidiste sin escribirlo, y propone qué sube a la KB. Cubre desde el último cierre, así que saltarse un día no pierde nada.

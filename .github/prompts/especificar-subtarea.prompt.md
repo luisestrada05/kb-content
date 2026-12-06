@@ -27,6 +27,7 @@ Clasifica lo encontrado y **muéstralo al usuario antes de seguir**:
 | Encontrado | Qué haces |
 |---|---|
 | Precedente con traza `confirmada` | Propón seguirlo. Si no se sigue, el motivo va en la especificación |
+| Narrativa (`narrative:N-…`) que pasa por el objeto | Léela entera: dice en qué paso del flujo está el objeto, qué viene antes y después. Cítala en "Dependientes y regresión"; si el cambio altera un paso, anótalo en Pendientes: hay que actualizarla al cerrar |
 | Precedente con traza `posible` | Pídele al `verificador` que lo confirme en el código antes de apoyarte en él |
 | Regla, excepción o decisión | Va a la especificación con su ID y sus "No significa" |
 | Lección (algo que ya se rompió) | Va a casos borde o pruebas, con su ID |

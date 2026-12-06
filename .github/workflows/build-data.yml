@@ -19,6 +19,8 @@ on:
       - 'lessons/**'
       - 'catalogo/**'
       - 'precedentes/**'
+      - 'constitucion/**'
+      - 'narrativas/**'
       - 'mcp-instructions.md'
       - 'package*.json'
       - '.github/workflows/build-data.yml'

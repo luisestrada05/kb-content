@@ -41,6 +41,7 @@ const LESSONS_DIR = 'lessons'
 const CATALOG_DIR = 'catalogo'
 const PRECEDENTS_DIR = 'precedentes'
 const CONSTITUTION_DIR = 'constitucion'
+const NARRATIVES_DIR = 'narrativas'
 
 function walk(dir) {
   const out = []
@@ -155,6 +156,26 @@ if (typeof content.loadConstitution === 'function') {
   )
 } else if (existsSync(CONSTITUTION_DIR)) {
   process.stderr.write(`⚠️  ${CONSTITUTION_DIR}/ sin validar: actualiza @kb/mcp-server\n`)
+}
+
+if (typeof content.loadNarratives === 'function') {
+  let narrativeFiles = []
+  let narrativeCheck
+  try {
+    narrativeFiles = content.loadNarratives(NARRATIVES_DIR)
+    const knownObjects = new Set(catalogFiles.flatMap((f) => f.components.map((c) => c.objeto)))
+    narrativeCheck = content.validateNarratives(narrativeFiles, {
+      knownLessons: new Set(lessonFiles.flatMap((f) => f.lessons.map((l) => l.id))),
+      // Sin catálogo no tiene caso avisar "no está en el catálogo" en cada paso.
+      knownObjects: knownObjects.size > 0 ? knownObjects : undefined,
+      layers: LAYERS,
+    })
+  } catch (err) {
+    narrativeCheck = { errors: [`YAML inválido en ${NARRATIVES_DIR}/: ${err.message}`], warnings: [] }
+  }
+  report(NARRATIVES_DIR, narrativeCheck, narrativeFiles.reduce((n, f) => n + f.narratives.length, 0))
+} else if (existsSync(NARRATIVES_DIR)) {
+  process.stderr.write(`⚠️  ${NARRATIVES_DIR}/ sin validar: actualiza @kb/mcp-server\n`)
 }
 
 if (failed > 0) {

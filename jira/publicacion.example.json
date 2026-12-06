@@ -1,6 +1,7 @@
 {
   "version": 1,
   "epica": "PROJ-100",
+  "nombre": "Registrar motivo de cancelación",
   "diseno": ".kb/tareas/PROJ-100/diseno.md",
   "estado_diseno": "cerrado",
   "historias": [

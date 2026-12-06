@@ -24,6 +24,8 @@ Pide la épica y la ruta del diseño (por defecto `.kb/tareas/<EPICA>/diseno.md`
 
 Crea `.kb/tareas/<EPICA>/jira-publicacion.json` con **exactamente** la forma de [`jira/publicacion.example.json`](../../jira/publicacion.example.json). No agregues ni quites campos.
 
+- `nombre`: nombre corto de la iniciativa (máx. 60 caracteres), tomado del diseño. Va en el título de cada historia.
+
 - **Todas** las `historias_fijas` de la config van en el archivo, en el mismo orden, con la misma `clave` y `titulo`.
   - Las que en la config tienen `subtareas` como lista: cópialas tal cual. Si `estimado` es `"qa_porcentaje"`, calcúlalo: porcentaje de la config × suma de estimados de la historia `desarrollo`, redondeado a 2 decimales.
   - `"desde_diseno"`: una sub-tarea por cada actividad del diseño.
@@ -44,11 +46,74 @@ Muestra una tabla con historia → sub-tareas → estimado → rol, y los totale
 
 ## Paso 6 — Publicar
 
-Con el MCP de Atlassian:
+Con el MCP de Atlassian, usando **exactamente** los formatos de abajo (no cambies encabezados, orden ni etiquetas: personas y agentes leen Jira buscando esos encabezados):
 
-1. Publica el contenido del diseño en la descripción de la épica.
-2. Crea las historias y sus sub-tareas en el orden de `orden_sugerido`, usando de la config: `proyecto.clave`, `tipos_issue`, `campos_personalizados.tipo_actividad` (id y valor según `tipo_actividad`) y el asignado del `rol` (si es `null`, usa `default`).
+1. Escribe la descripción de la épica con la **Plantilla de épica**.
+2. Crea las historias y sus sub-tareas en el orden de `orden_sugerido`, con los **Títulos** y la **Plantilla de sub-tarea**. De la config: `proyecto.clave`, `tipos_issue`, `campos_personalizados.tipo_actividad` (id y valor según `tipo_actividad`) y el asignado del `rol` (si es `null`, usa `default`).
 3. **Después de cada issue creada**, escribe su clave en el `jira_id` correspondiente del archivo. Si se interrumpe, al volver a correr **salta lo que ya tiene `jira_id`**: nunca dupliques issues.
+
+### Títulos
+
+| Issue | Formato | Ejemplo |
+|---|---|---|
+| Historia | `<titulo> — <nombre>` | `Desarrollo — Registrar motivo de cancelación` |
+| Sub-tarea con `capa` | `[<CAPA>] <titulo>` (CAPA en mayúsculas: BD, MS, WEB) | `[BD] Consultar los motivos de cancelación vigentes` |
+| Sub-tarea sin `capa` | `<titulo>` | `Ejecución de pruebas en QA` |
+
+### Plantilla de épica
+
+La épica es **la única fuente del diseño técnico**. Las sub-tareas no lo copian: lo referencian.
+
+```
+> Leer primero: este diseño y su Registro de decisiones. Cada sub-tarea tiene solo su parte.
+
+## Resumen
+<2-3 líneas: qué se resuelve y para qué>
+
+## Alcance
+Incluye: <lista>
+No incluye: <lista>
+
+## Diseño
+<diagrama de componentes, modelo de datos y contratos, tal como vienen en el diseño>
+
+## Actividades
+| # | Sub-tarea | Capa | Qué resuelve |
+<una fila por sub-tarea de desarrollo; la columna Sub-tarea se llena con la clave al crearla>
+
+## Riesgos
+| Riesgo | Mitigación |
+
+## Pendientes de decisión
+- [ ] <pendiente> — responsable: <quién lo confirma>
+
+## Registro de decisiones
+| Fecha | Decisión | Motivo | Quién | Sub-tareas afectadas |
+<vacía al publicar; se llena con el prompt registrar-decision>
+```
+
+Después de crear las sub-tareas, actualiza la columna **Sub-tarea** de la tabla **Actividades** con sus claves.
+
+### Plantilla de sub-tarea
+
+Solo para las que tienen `descripcion`. Las sub-tareas predefinidas de la config van sin descripción.
+
+```
+**Objetivo:** <descripcion.objetivo>
+
+**Alcance:** <descripcion.alcance>
+
+**Criterios de aceptación:**
+- [ ] <cada criterio>
+
+**Contexto técnico:**
+- Objetos: <contexto_tecnico.objetos, separados por coma>
+- Restricciones: <contexto_tecnico.restricciones, o "ninguna">
+- Reglas KB: <contexto_tecnico.kb_ids, o "ninguna">
+
+**Trazabilidad:** <descripcion.trazabilidad>
+**Diseño y decisiones:** épica <epica>
+```
 
 Si el MCP de Atlassian falla, no improvises otra vía: detente, deja el archivo validado y di qué quedó creado y qué falta.
 

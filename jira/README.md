@@ -28,4 +28,12 @@ Este repo es público. Aquí solo hay ejemplos con valores ficticios (`PROJ`, `c
 - Descripción completa: objetivo, alcance detallado (distinto del objetivo), ≥ 2 criterios de aceptación y trazabilidad.
 - Avisa si un título parece técnico (nombres de SP o tabla, SQL, archivos).
 
+## Cómo queda en Jira
+
+- **Épica:** la única fuente del diseño técnico, con secciones fijas (Resumen, Alcance, Diseño, Actividades, Riesgos, **Pendientes de decisión** y **Registro de decisiones**).
+- **Historias:** `<titulo> — <nombre de la iniciativa>`, p. ej. `Desarrollo — Registrar motivo de cancelación`.
+- **Sub-tareas:** `[BD|MS|WEB] <título funcional>`, con Objetivo, Alcance, Criterios de aceptación, Contexto técnico, Trazabilidad y un enlace a la épica. No copian el diseño.
+
+Los formatos exactos están en el prompt [`publicar-en-jira`](../.github/prompts/publicar-en-jira.prompt.md).
+
 Cada `jira_id` se llena al crear la issue: si la publicación se interrumpe, al repetirla se salta lo ya creado y no se duplica nada.

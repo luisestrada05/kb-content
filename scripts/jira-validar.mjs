@@ -91,10 +91,12 @@ const PARECE_TECNICO = /\b(select|insert|update|delete|exec)\b|\b[A-Z]{2}[A-Z0-9
 
 function validarPublicacion(p, c) {
   if (!esObj(p)) return err('publicacion: debe ser un objeto')
-  soloClaves(p, ['version', 'epica', 'diseno', 'estado_diseno', 'historias', 'orden_sugerido'], 'publicacion')
+  soloClaves(p, ['version', 'epica', 'nombre', 'diseno', 'estado_diseno', 'historias', 'orden_sugerido'], 'publicacion')
   if (p.version !== 1) err('publicacion.version: debe ser 1')
   const clave = c.proyecto?.clave
   if (!esTexto(p.epica) || (clave && !p.epica.startsWith(`${clave}-`))) err(`publicacion.epica: clave de la épica del proyecto ${clave ?? ''}`)
+  if (!esTexto(p.nombre)) err('publicacion.nombre: nombre corto de la iniciativa (va en el título de cada historia)')
+  else if (p.nombre.length > 60) err('publicacion.nombre: máximo 60 caracteres')
   if (!esTexto(p.diseno)) err('publicacion.diseno: ruta al diseño')
   if (p.estado_diseno !== 'cerrado') err('publicacion.estado_diseno: el diseño debe estar "cerrado" antes de publicar')
   if (!Array.isArray(p.historias) || p.historias.length === 0) return err('publicacion.historias: lista no vacía')

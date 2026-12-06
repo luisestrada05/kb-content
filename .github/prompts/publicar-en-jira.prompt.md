@@ -48,9 +48,12 @@ Muestra una tabla con historia → sub-tareas → estimado → rol, y los totale
 
 Con el MCP de Atlassian, usando **exactamente** los formatos de abajo (no cambies encabezados, orden ni etiquetas: personas y agentes leen Jira buscando esos encabezados):
 
-1. Escribe la descripción de la épica con la **Plantilla de épica**.
+La épica se lee así: **la descripción cuenta la historia** (qué hace hoy el sistema y qué se busca resolver) y **los comentarios llevan el diseño y su evolución**, en orden cronológico, con autor y fecha que pone Jira.
+
+1. Escribe la descripción de la épica con la **Plantilla de narrativa**.
 2. Crea las historias y sus sub-tareas en el orden de `orden_sugerido`, con los **Títulos** y la **Plantilla de sub-tarea**. De la config: `proyecto.clave`, `tipos_issue`, `campos_personalizados.tipo_actividad` (id y valor según `tipo_actividad`) y el asignado del `rol` (si es `null`, usa `default`).
 3. **Después de cada issue creada**, escribe su clave en el `jira_id` correspondiente del archivo. Si se interrumpe, al volver a correr **salta lo que ya tiene `jira_id`**: nunca dupliques issues.
+4. Con todas las claves ya creadas, publica el diseño como **comentario** de la épica con la **Plantilla de comentario de diseño** (`DISEÑO v1`).
 
 ### Títulos
 
@@ -60,39 +63,49 @@ Con el MCP de Atlassian, usando **exactamente** los formatos de abajo (no cambie
 | Sub-tarea con `capa` | `[<CAPA>] <titulo>` (CAPA en mayúsculas: BD, MS, WEB) | `[BD] Consultar los motivos de cancelación vigentes` |
 | Sub-tarea sin `capa` | `<titulo>` | `Ejecución de pruebas en QA` |
 
-### Plantilla de épica
+### Plantilla de narrativa (descripción de la épica)
 
-La épica es **la única fuente del diseño técnico**. Las sub-tareas no lo copian: lo referencian.
+Lenguaje de negocio, en prosa, **sin nombres técnicos** (SPs, tablas, clases): la debe entender alguien que no conoce el código. Sale del requerimiento y del resumen del diseño; si falta algo, pregúntalo. Esta descripción no se vuelve a editar salvo que cambie el problema mismo.
 
 ```
-> Leer primero: este diseño y su Registro de decisiones. Cada sub-tarea tiene solo su parte.
+## Cómo funciona hoy
+<2-4 párrafos: qué hace el sistema actualmente en esta parte del negocio, quién lo usa y en qué momento>
 
-## Resumen
-<2-3 líneas: qué se resuelve y para qué>
+## Qué problema hay
+<qué no funciona, qué falta o qué duele hoy, y a quién afecta>
 
-## Alcance
-Incluye: <lista>
-No incluye: <lista>
+## Qué se busca
+<el resultado esperado cuando esto esté terminado, en términos del negocio>
+
+## Fuera de alcance
+<lo que explícitamente no se resuelve aquí>
+
+> El diseño técnico y sus cambios están en los comentarios, en orden cronológico. Vigente = el último `DISEÑO vN` + las `DECISIÓN` posteriores a él.
+```
+
+### Plantilla de comentario de diseño
+
+El primer encabezado es fijo: así personas y agentes lo encuentran entre los comentarios.
+
+```
+DISEÑO v1
 
 ## Diseño
 <diagrama de componentes, modelo de datos y contratos, tal como vienen en el diseño>
 
 ## Actividades
 | # | Sub-tarea | Capa | Qué resuelve |
-<una fila por sub-tarea de desarrollo; la columna Sub-tarea se llena con la clave al crearla>
+<una fila por sub-tarea de desarrollo, con su clave de Jira>
 
 ## Riesgos
 | Riesgo | Mitigación |
 
 ## Pendientes de decisión
-- [ ] <pendiente> — responsable: <quién lo confirma>
-
-## Registro de decisiones
-| Fecha | Decisión | Motivo | Quién | Sub-tareas afectadas |
-<vacía al publicar; se llena con el prompt registrar-decision>
+- P1: <pendiente> — responsable: <quién lo confirma>
+- P2: ...
 ```
 
-Después de crear las sub-tareas, actualiza la columna **Sub-tarea** de la tabla **Actividades** con sus claves.
+Los pendientes llevan ID (`P1`, `P2`…) para que las decisiones posteriores los citen. Si el comentario rebasa el límite de Jira (~32 000 caracteres), divídelo en `DISEÑO v1 (1/2)`, `DISEÑO v1 (2/2)`.
 
 ### Plantilla de sub-tarea
 
@@ -112,7 +125,7 @@ Solo para las que tienen `descripcion`. Las sub-tareas predefinidas de la config
 - Reglas KB: <contexto_tecnico.kb_ids, o "ninguna">
 
 **Trazabilidad:** <descripcion.trazabilidad>
-**Diseño y decisiones:** épica <epica>
+**Diseño y decisiones:** comentarios de la épica <epica>
 ```
 
 Si el MCP de Atlassian falla, no improvises otra vía: detente, deja el archivo validado y di qué quedó creado y qué falta.

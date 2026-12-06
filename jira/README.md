@@ -30,9 +30,10 @@ Este repo es público. Aquí solo hay ejemplos con valores ficticios (`PROJ`, `c
 
 ## Cómo queda en Jira
 
-- **Épica:** la única fuente del diseño técnico, con secciones fijas (Resumen, Alcance, Diseño, Actividades, Riesgos, **Pendientes de decisión** y **Registro de decisiones**).
+- **Épica — descripción:** narrativa de negocio, sin nombres técnicos: cómo funciona hoy, qué problema hay, qué se busca y qué queda fuera. No se vuelve a editar.
+- **Épica — comentarios:** el diseño (`DISEÑO v1`) y su evolución en orden cronológico (`DECISIÓN`, `DESVÍO`, `DISEÑO v2`…), con autor y fecha. Solo se agregan, nunca se editan. Vigente = el último `DISEÑO vN` + las decisiones posteriores. Se registran con el prompt [`registrar-decision`](../.github/prompts/registrar-decision.prompt.md).
 - **Historias:** `<titulo> — <nombre de la iniciativa>`, p. ej. `Desarrollo — Registrar motivo de cancelación`.
-- **Sub-tareas:** `[BD|MS|WEB] <título funcional>`, con Objetivo, Alcance, Criterios de aceptación, Contexto técnico, Trazabilidad y un enlace a la épica. No copian el diseño.
+- **Sub-tareas:** `[BD|MS|WEB] <título funcional>`, con Objetivo, Alcance, Criterios de aceptación, Contexto técnico, Trazabilidad y la referencia a los comentarios de la épica. No copian el diseño.
 
 Los formatos exactos están en el prompt [`publicar-en-jira`](../.github/prompts/publicar-en-jira.prompt.md).
 

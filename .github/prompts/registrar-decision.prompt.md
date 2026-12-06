@@ -1,35 +1,56 @@
 ---
-description: Registra en Jira una decisión o un desvío del diseño (resolver un pendiente, cambiar el alcance de una sub-tarea) sin perder historia
+description: Registra en Jira, como comentario de la épica, una decisión o un desvío del diseño, para leer su evolución en orden cronológico
 mode: agent
 ---
 # Registrar una decisión o un desvío
 
-Úsalo cuando, durante el desarrollo, alguien confirma un **pendiente de decisión** del diseño o se **desvía** de lo diseñado. El objetivo: que quien lea la épica (persona o agente) vea el diseño vigente y el porqué de cada cambio.
+Úsalo cuando, durante el desarrollo, alguien confirma un **pendiente** del diseño o se **desvía** de lo diseñado.
 
-La épica tiene el formato del prompt `publicar-en-jira`. **Solo tocas lo que se indica abajo**; nunca reescribas otras secciones de la épica.
+La épica tiene el formato del prompt `publicar-en-jira`: la **descripción** es la narrativa del negocio y **no se toca**; el diseño y su evolución viven en los **comentarios**, en orden cronológico. Jira pone el autor y la fecha.
 
-## Paso 1 — Entender la decisión
+**Regla de oro: solo se agregan comentarios. Nunca edites ni borres comentarios anteriores**, aunque estén equivocados: la corrección es otro comentario.
+
+## Paso 1 — Entender
 
 Pide (si no te lo dieron): la épica, qué se decidió, el motivo, quién lo decidió y qué sub-tareas afecta. Si el motivo no está claro, pregúntalo: una decisión sin porqué no sirve al siguiente que la lea.
 
-Lee la épica y las sub-tareas afectadas antes de proponer cambios.
+Lee los comentarios de la épica: el último `DISEÑO vN` y las `DECISIÓN`/`DESVÍO` posteriores. Así sabes cuál es el diseño vigente y qué pendientes (`P1`, `P2`…) siguen abiertos.
 
 ## Paso 2 — Proponer 🧑
 
-Muestra exactamente lo que vas a cambiar y **espera aprobación**:
+Elige el tipo y muestra el comentario exacto. **Espera aprobación.**
 
-1. **Épica → Registro de decisiones:** una fila nueva al final (nunca edites ni borres filas anteriores):
-   `| <AAAA-MM-DD> | <decisión> | <motivo> | <quién> | <claves de sub-tareas> |`
-2. **Épica → Pendientes de decisión:** si resuelve un pendiente, márcalo `[x]` y agrega al final ` → ver decisión del <AAAA-MM-DD>`. No lo borres.
-3. **Sub-tareas afectadas**, solo si cambia lo que hay que hacer:
-   - Actualiza **Alcance**, **Criterios de aceptación** o **Contexto técnico** para que reflejen lo vigente.
-   - Agrega un comentario: `DECISIÓN <AAAA-MM-DD>: <decisión>. Antes: <lo que decía>. Motivo: <motivo>. Ver épica <EPICA>.`
-4. Si la decisión cambia el **Diseño** o las **Actividades** de la épica (p. ej. un objeto nuevo, una actividad que ya no aplica), propón el cambio en esa sección y menciónalo en la fila del registro.
+- `DECISIÓN`: se resolvió un pendiente o se eligió entre opciones que el diseño dejó abiertas.
+- `DESVÍO`: se hace algo distinto a lo que dice el diseño vigente.
 
-## Paso 3 — Aplicar
+```
+DECISIÓN | DESVÍO
+Resuelve: <P1, P2… o "—">
+Afecta: <claves de sub-tareas>
+Decidió: <quién>
 
-Con el MCP de Atlassian, aplica solo lo aprobado. Antes de guardar la descripción de la épica, vuelve a leerla: si cambió desde el Paso 1 (otra persona la editó), detente y vuelve a proponer sobre la versión nueva para no pisar sus cambios.
+Qué se decidió: <la decisión>
+Antes decía: <lo que decía el diseño vigente; "—" si era un pendiente>
+Por qué: <el motivo>
+Impacto: <qué cambia en las sub-tareas, objetos o estimación; "ninguno" si nada>
+```
 
-## Paso 4 — ¿Va a la KB?
+Por cada sub-tarea afectada en la que **cambie lo que hay que hacer**, propón también:
+- Un comentario corto en la sub-tarea: `DECISIÓN — ver comentario del <AAAA-MM-DD> en la épica <EPICA>: <una línea>`.
+- La actualización de su **Alcance**, **Criterios de aceptación** o **Contexto técnico**, para que la sub-tarea diga lo vigente.
+
+## Paso 3 — ¿Toca consolidar?
+
+Si después del último `DISEÑO vN` ya hay **5 o más** `DECISIÓN`/`DESVÍO`, o uno de ellos cambia la estructura del diseño (objetos nuevos, actividades que ya no aplican), propón publicar un comentario `DISEÑO v<N+1>` con la plantilla de `publicar-en-jira` y esta primera línea bajo el encabezado:
+
+`Reemplaza a DISEÑO v<N>. Incorpora: <fechas o resumen de las decisiones>.`
+
+Así quien llegue después lee un solo diseño en vez de reconstruirlo comentario por comentario.
+
+## Paso 4 — Aplicar
+
+Con el MCP de Atlassian, aplica solo lo aprobado.
+
+## Paso 5 — ¿Va a la KB?
 
 Pregunta: *"¿Esta decisión debería aplicar siempre, no solo en esta épica?"* Si sí, propón una nota de decisión (`DEC-…`) para `kb-content/vault/decisiones/` **por PR**, sin datos internos en el repo público.

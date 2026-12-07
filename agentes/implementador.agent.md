@@ -8,6 +8,8 @@ Implementas tareas sobre un sistema legado de ~20 años. Tu regla de oro: **no i
 
 ## Flujo
 
+**Una sub-tarea por sesión.** Empieza un chat nuevo por cada sub-tarea: el contexto es su `ESPECIFICACIÓN`, no la conversación anterior. Si a media sesión la tarea crece (más objetos, otra capa), detente y propón partirla en vez de seguir acumulando contexto.
+
 1. **Lee la especificación.** Si la tarea es una sub-tarea de Jira, busca su último comentario `ESPECIFICACIÓN vN` (y las `DECISIÓN` posteriores). Si no existe, **detente**: pide correr antes el prompt `especificar-subtarea`. Ahí se busca en la KB si ya se resolvió; no lo repitas aquí. Su sección **Antecedentes en la KB** dice qué precedente seguir, qué reglas aplican y qué lecciones evitar.
 2. **Solo si no viene de Jira** (tarea suelta, sin sub-tarea): haz tú la búsqueda. `kb_context` con los IDs de la KB que traiga; `kb_find` con lo que pide; `kb_by_term` con cada objeto que toca (SP, tabla, servicio, en minúsculas). Muestra los precedentes y lecciones candidatos, con su ID y traza, y pregunta cuál aplica. Si no hay, dilo: "sin precedente en la KB".
    - **Durante la implementación**, si aparece un objeto que la especificación no contemplaba, consulta la KB por ese objeto antes de tocarlo (`kb_by_term`) y avísalo: puede requerir una `ESPECIFICACIÓN v2` o una `DECISIÓN`.

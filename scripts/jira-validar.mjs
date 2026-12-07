@@ -68,6 +68,7 @@ function validarConfig(c) {
     if (!['horas', 'story_points'].includes(e.unidad)) err('config.estimacion.unidad: "horas" o "story_points"')
     if (!(e.max_por_subtarea > 0)) err('config.estimacion.max_por_subtarea: número mayor a 0')
     if (!(e.qa_porcentaje >= 0 && e.qa_porcentaje <= 100)) err('config.estimacion.qa_porcentaje: entre 0 y 100')
+    if (e.max_objetos_por_subtarea !== undefined && !(Number.isInteger(e.max_objetos_por_subtarea) && e.max_objetos_por_subtarea > 0)) err('config.estimacion.max_objetos_por_subtarea: entero mayor a 0')
   }
 
   const ta = c.campos_personalizados?.tipo_actividad
@@ -111,6 +112,7 @@ function validarPublicacion(p, c) {
 
   const fijas = new Map((c.historias_fijas ?? []).map((h) => [h.clave, h]))
   const max = c.estimacion?.max_por_subtarea ?? 8
+  const maxObjetos = c.estimacion?.max_objetos_por_subtarea ?? 3
   const valoresActividad = Object.keys(c.campos_personalizados?.tipo_actividad?.valores ?? {})
   const roles = Object.keys(c.asignados ?? {})
   let totalDesarrollo = 0
@@ -146,6 +148,15 @@ function validarPublicacion(p, c) {
       const ca = desc.criterios_aceptacion
       if (!Array.isArray(ca) || ca.filter(esTexto).length < 2) err(`${ds}.descripcion.criterios_aceptacion: al menos 2 verificables`)
       if (!esTexto(desc.trazabilidad)) err(`${ds}.descripcion.trazabilidad: obligatoria`)
+
+      // Sub-tareas de desarrollo chicas: una capa y pocos objetos, para que el
+      // agente las implemente en una sola sesión sin perder el contexto.
+      if (h.clave === 'desarrollo') {
+        if (s.capa === undefined) err(`${ds}.capa: obligatoria en desarrollo (una sola capa por sub-tarea)`)
+        const objetos = desc.contexto_tecnico?.objetos
+        if (!Array.isArray(objetos) || objetos.length === 0) err(`${ds}.descripcion.contexto_tecnico.objetos: lista los objetos que toca`)
+        else if (objetos.length > maxObjetos) err(`${ds}: toca ${objetos.length} objetos (máximo ${maxObjetos}); partir en sub-tareas`)
+      }
 
       if (h.clave === 'desarrollo' && typeof s.estimado === 'number') totalDesarrollo += s.estimado
     })

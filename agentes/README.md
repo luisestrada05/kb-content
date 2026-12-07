@@ -9,11 +9,11 @@
 
 Cómo encajan con los prompts: [FLUJO.md](../FLUJO.md).
 
-**Modelos.** `verificador` y `revisor-pr` siguen listas cerradas y exigen evidencia, así que funcionan con modelos más baratos; `planificador` razona sobre diseño y conviene un modelo más capaz. Si tu cliente lo soporta, fija el modelo con `model:` en el encabezado del agente instalado.
+**Modelos.** Cada agente y cada prompt tiene un nivel en [`modelos.json`](modelos.json): `razonamiento` (diseñar, especificar, documentar flujos), `estandar` (implementar, revisar, cerrar) o `economico` (leer y comparar, publicar un JSON ya validado, decir qué sigue). En el kb-content de la organización se pone, por nivel, el nombre exacto del modelo como aparece en el selector de Copilot; el instalador lo escribe en el `model:` de cada archivo. `null` = no se fija. Cada dev puede cambiar los niveles en `~/.kb/modelos.json` (p. ej. si su licencia no tiene un modelo).
 
 Viven aquí como fuente única: el agente y las convenciones de la KB (IDs, capas, catálogo, precedentes) cambian en el mismo PR. Se **usan en los repos de código**, que es donde trabaja el dev.
 
-## Instalación (una vez por persona)
+## Instalación (una vez por persona, y después de cada `git pull`)
 
 ```bash
 git clone git@github.com:luisestrada05/kb-content.git
@@ -21,8 +21,10 @@ cd kb-content
 npm run agentes:instalar
 ```
 
-Crea en `~/.copilot/agents/` un enlace a cada agente de esta carpeta, así que quedan disponibles en todos tus repos y **un `git pull` en kb-content los actualiza**. Es idempotente y no pisa archivos que no sean suyos. Para otro directorio: `npm run agentes:instalar -- --dir <ruta>`.
+Instala, a nivel usuario, **los agentes** (en `~/.copilot/agents/`) **y los prompts** (en la carpeta de prompts de usuario de VS Code), así que quedan disponibles en todos tus repos de código, no solo dentro de kb-content. A cada uno le pone el modelo de su nivel. Es idempotente y solo sobreescribe lo que él mismo generó. Otras rutas: `--agents-dir <ruta>` y `--prompts-dir <ruta>`; para ver qué haría: `--dry-run`.
 
-No los copies a `.github/agents/` de cada repo de código: serían N copias que se desactualizan.
+**Después de cada `git pull` en kb-content, vuelve a correrlo**: son copias (por el modelo inyectado), no enlaces.
+
+No los copies a mano a `.github/agents/` o `.github/prompts/` de cada repo de código: serían N copias que se desactualizan.
 
 Todos necesitan el servidor MCP `kb` registrado. El `planificador` además usa el MCP de Atlassian para buscar trabajo cerrado (estimación). Las issues las crea el prompt `publicar-en-jira`, con la config del equipo en `~/.kb/jira.config.json` (ver [`jira/`](../jira/README.md)). El flujo esencial también va en [`mcp-instructions.md`](../mcp-instructions.md), que el servidor manda a cualquier agente: si el cliente no carga estos archivos, el comportamiento base se mantiene.

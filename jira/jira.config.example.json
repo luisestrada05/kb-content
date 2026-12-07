@@ -13,6 +13,7 @@
   "estimacion": {
     "unidad": "horas",
     "max_por_subtarea": 8,
+    "max_objetos_por_subtarea": 3,
     "qa_porcentaje": 30
   },
   "campos_personalizados": {

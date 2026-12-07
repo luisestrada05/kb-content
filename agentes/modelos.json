@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "_comentario": "Qué nivel de modelo usa cada agente y cada prompt. En el kb-content de la organización pon en 'niveles' el nombre exacto del modelo tal como lo muestra el selector de Copilot. null = no se fija y se usa el que el dev tenga seleccionado. Cada dev puede sobreescribir 'niveles' en ~/.kb/modelos.json.",
+  "niveles": {
+    "razonamiento": null,
+    "estandar": null,
+    "economico": null
+  },
+  "asignacion": {
+    "planificador": "razonamiento",
+    "especificar-subtarea": "razonamiento",
+    "documentar-flujo": "razonamiento",
+    "registrar-incidente": "razonamiento",
+    "capturar-constitucion": "razonamiento",
+
+    "implementador": "estandar",
+    "revisor-pr": "estandar",
+    "via-rapida": "estandar",
+    "registrar-decision": "estandar",
+    "cerrar-tarea": "estandar",
+    "cierre-del-dia": "estandar",
+    "capturar-estandares": "estandar",
+
+    "verificador": "economico",
+    "publicar-en-jira": "economico",
+    "que-sigue": "economico"
+  }
+}

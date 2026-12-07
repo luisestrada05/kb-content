@@ -40,7 +40,16 @@ Si hay más de una opción razonable, presenta máximo dos con sus diferencias y
 
 ## 4. Tareas
 
-Desglosa el diseño en tareas que un dev pueda tomar solo. Cada tarea lleva:
+Desglosa el diseño en tareas que un dev pueda tomar solo **y que un agente pueda implementar en una sola sesión sin perder el contexto**. Una tarea chica no es burocracia: es lo que evita que el agente olvide a media tarea lo que leyó al principio.
+
+Tamaño de cada tarea (si una no cabe, pártela):
+- **Una capa** (`bd`, `ms` o `web`).
+- **Pocos objetos:** como máximo `estimacion.max_objetos_por_subtarea` de la config de Jira (3 si no está).
+- **Un resultado verificable por sí mismo:** se puede probar y mergear sin esperar a otra tarea; si depende de otra, la dependencia es explícita y la otra va antes.
+- **Su especificación cabe en una página.** Si para explicarla hay que contar todo el diseño, está mal partida.
+- Cortes que suelen funcionar: crear el objeto de datos → la lógica que lo usa → la exposición (servicio) → la pantalla; o un cambio por cada SP de la cadena.
+
+Cada tarea lleva:
 - Título y capa (`bd`, `ms`, `web`).
 - Qué hacer, en 2–4 líneas.
 - **IDs de la KB** que la respaldan: reglas, decisiones, precedentes, lecciones y estándares. El agente `implementador` arranca por ellos.

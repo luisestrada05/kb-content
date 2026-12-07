@@ -94,6 +94,8 @@ Cada afirmación lleva su fuente: `[precedente P-…]`, `[regla R-…]`, `[está
 
 Muéstrala al usuario y **espera aprobación** antes de publicarla.
 
+**¿Es demasiado grande?** Si la especificación pasa de una página, toca más objetos de los previstos o mezcla capas, no la publiques así: propón partirla (prompt `registrar-decision` con el cambio de actividades). Una sub-tarea grande es la que hace que el agente pierda el contexto a la mitad.
+
 ## Paso 6 — Publicar
 
 Con el MCP de Atlassian, agrégala como **comentario** de la sub-tarea. Nunca edites una especificación publicada: si cambia, publica `ESPECIFICACIÓN v2` con la primera línea `Reemplaza a v1: <qué cambió y por qué>`. Si el cambio contradice el diseño de la épica, regístralo también con el prompt `registrar-decision`.

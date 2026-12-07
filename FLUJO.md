@@ -57,4 +57,12 @@ Prompt [`cierre-del-dia`](.github/prompts/cierre-del-dia.prompt.md), unos cinco 
 
 El recordatorio no depende de la disciplina de cada quien: el workflow [`Pendientes de la KB`](.github/workflows/kb-pendientes.yml) corre cada día hábil, cruza los comentarios `DECISIÓN` / `DESVÍO` con `KB: pendiente` contra `vault/decisiones/` y mantiene **una** issue abierta en este repo con lo que falta, quién lo decidió y hace cuántos días. Se cierra sola cuando queda vacía. Localmente: `npm run kb:pendientes` (con `JIRA_URL`, `JIRA_TOKEN`, `JIRA_PROJECT` y, en Jira Cloud, `JIRA_EMAIL`).
 
+## Cada semana: ¿sirvió?
+
+El workflow [`Uso de la KB`](.github/workflows/kb-uso.yml) abre cada lunes una issue con el reporte de la semana (localmente: `npm run kb:uso -- --dias 7`):
+
+- **Se consultó:** cuántos precedentes y lecciones se citaron en los comentarios de Jira (veces que alguien partió de algo ya resuelto), lo más citado, lo marcado `[NUEVO]` y los "sin precedente en la KB" (huecos que vale la pena cubrir).
+- **Se aportó:** qué entró a la KB y quién lo aportó. Si alguien aparece con dos nombres, agrega un `.mailmap` al repo.
+- **Trazabilidad:** cuántos comentarios dicen con qué versión de prompts y de KB se generaron (`Generado con: prompts kb-content@… · KB …`). Así, si algo salió mal, se sabe con qué reglas y qué prompts se hizo.
+
 **Lo que nunca se salta**, ni en la vía rápida: buscar en la KB si ya se resolvió, leer el estado real del objeto y la aprobación del dev antes de publicar o tocar código.

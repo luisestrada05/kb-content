@@ -1,0 +1,46 @@
+name: Uso de la KB
+
+# Cada lunes: cuánto se consultó la KB (citas en los comentarios fijos de Jira)
+# y cuánto se aportó (historial de este repo) en la semana. Abre una issue
+# nueva con el reporte (etiqueta kb-uso) y cierra la de la semana anterior.
+#
+# Usa los mismos secrets que "Pendientes de la KB": JIRA_URL, JIRA_TOKEN,
+# JIRA_EMAIL (Cloud) y la variable JIRA_PROJECT. Sin ellos reporta solo el aporte.
+on:
+  schedule:
+    - cron: '23 14 * * 1' # UTC; ajústalo a la mañana de tu equipo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  reporte:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      JIRA_URL: ${{ secrets.JIRA_URL }}
+      JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
+      JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+      JIRA_PROJECT: ${{ vars.JIRA_PROJECT }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # el aporte sale del historial de git
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Reporte
+        run: node scripts/kb-uso.mjs --dias 7 | tee reporte.md
+
+      - name: Publicar
+        run: |
+          gh label create kb-uso --color 0E8A16 --description "Reporte semanal de uso de la KB" 2>/dev/null || true
+          for n in $(gh issue list --label kb-uso --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Reemplazado por el reporte de esta semana."
+          done
+          gh issue create --title "Uso de la KB — semana del $(date -u +%F)" --label kb-uso --body-file reporte.md

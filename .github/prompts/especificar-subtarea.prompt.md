@@ -58,6 +58,7 @@ Arma el comentario con esta plantilla exacta. **No incluye el código ni el scri
 
 ```
 ESPECIFICACIÓN v1
+Generado con: prompts <versión> · KB <versión>
 
 ## Antecedentes en la KB
 - Precedente: <P-… seguido / no seguido porque… / sin precedente en la KB>

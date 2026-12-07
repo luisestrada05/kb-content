@@ -53,11 +53,13 @@ COPY narrativas/ ./narrativas/
 # to thousands of long documents and this step nears the workflow's timeout,
 # reuse the previous image's vectors with `embed --reuse-from` — tested
 # recipe in README, "Si el build tarda demasiado".
+# Commit de kb-content que construye esta KB (lo pasa el workflow de build).
+ARG KB_VERSION=local
 RUN --mount=type=cache,target=/root/.cache/kb-models \
     export KB_EMBED_CACHE_DIR=/root/.cache/kb-models && \
     npx kb-ingest init --db /work/kb.db && \
     npx kb-ingest ingest --db /work/kb.db --plugin ./plugin/ingest.mjs --opt root=./rules --opt vault=./vault --opt standards=./standards --opt lessons=./lessons \
-      --opt catalogo=./catalogo --opt precedentes=./precedentes --opt constitucion=./constitucion --opt narrativas=./narrativas && \
+      --opt catalogo=./catalogo --opt precedentes=./precedentes --opt constitucion=./constitucion --opt narrativas=./narrativas --opt "version=${KB_VERSION}" && \
     npx kb-ingest embed --db /work/kb.db
 
 

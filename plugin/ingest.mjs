@@ -73,6 +73,19 @@ export default {
       ctx.log('motor sin soporte de constitución: actualiza @kb/mcp-server para ingerir constitucion/')
     }
 
+    // Versión de la KB (commit de kb-content que la construyó): `kb_get kb:version`.
+    // Los agentes la citan en lo que publican, para saber con qué KB se generó.
+    const version = ctx.options?.version ? String(ctx.options.version) : 'local'
+    ctx.entities.upsert({
+      id: 'kb:version',
+      type: 'meta',
+      name: 'Versión de la KB',
+      body: `KB ${version}. Cítala como "KB ${version}" en la línea "Generado con:" de DISEÑO, ESPECIFICACIÓN, VEREDICTO y CIERRE.`,
+      metadata: { version },
+    })
+    ctx.search.clearTerms('kb:version')
+    ctx.search.addTerms('kb:version', ['version_kb', 'version'])
+
     // Las narrativas al final: enlazan a reglas, lecciones y objetos ya creados.
     let narratives = { narratives: 0, edges: 0 }
     if (typeof content.ingestNarratives === 'function') {

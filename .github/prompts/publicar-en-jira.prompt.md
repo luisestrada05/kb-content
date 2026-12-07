@@ -89,6 +89,7 @@ El primer encabezado es fijo: así personas y agentes lo encuentran entre los co
 
 ```
 DISEÑO v1
+Generado con: prompts <versión> · KB <versión>
 
 ## Diseño
 <diagrama de componentes, modelo de datos y contratos, tal como vienen en el diseño>

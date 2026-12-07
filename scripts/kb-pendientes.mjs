@@ -22,6 +22,7 @@
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { jiraClient } from './lib/jira.mjs'
 
 const args = process.argv.slice(2)
 const flag = (name) => args.includes(name)
@@ -43,70 +44,8 @@ if (!JIRA_PROJECT) {
   process.exit(2)
 }
 
-const base = JIRA_URL.replace(/\/+$/, '')
-const headers = {
-  Accept: 'application/json',
-  Authorization: JIRA_EMAIL
-    ? `Basic ${Buffer.from(`${JIRA_EMAIL}:${JIRA_TOKEN}`).toString('base64')}`
-    : `Bearer ${JIRA_TOKEN}`,
-}
-
-async function get(path) {
-  const res = await fetch(`${base}${path}`, { headers })
-  if (!res.ok) {
-    const err = new Error(`${res.status} ${res.statusText} en ${path}`)
-    err.status = res.status
-    throw err
-  }
-  return res.json()
-}
-
-/** Jira Cloud usa /search/jql (con nextPageToken); Server / Data Center, /search (con startAt). */
-async function searchIssues(jql) {
-  const q = encodeURIComponent(jql)
-  const keys = []
-  try {
-    let token = ''
-    do {
-      const page = await get(
-        `/rest/api/2/search/jql?jql=${q}&fields=summary&maxResults=100${token ? `&nextPageToken=${encodeURIComponent(token)}` : ''}`
-      )
-      for (const i of page.issues ?? []) keys.push({ key: i.key, summary: i.fields?.summary ?? '' })
-      token = page.nextPageToken ?? ''
-    } while (token)
-    return keys
-  } catch (e) {
-    if (e.status !== 404 && e.status !== 405) throw e
-  }
-  for (let startAt = 0; ; startAt += 100) {
-    const page = await get(`/rest/api/2/search?jql=${q}&fields=summary&maxResults=100&startAt=${startAt}`)
-    for (const i of page.issues ?? []) keys.push({ key: i.key, summary: i.fields?.summary ?? '' })
-    if (startAt + 100 >= (page.total ?? 0)) return keys
-  }
-}
-
-async function comments(key) {
-  const all = []
-  for (let startAt = 0; ; startAt += 100) {
-    const page = await get(`/rest/api/2/issue/${key}/comment?maxResults=100&startAt=${startAt}`)
-    all.push(...(page.comments ?? []))
-    if (startAt + 100 >= (page.total ?? 0)) return all
-  }
-}
-
-/** Texto de un comentario: en la API v2 es un string (wiki); por si acaso, aplana ADF. */
-function text(body) {
-  if (typeof body === 'string') return body
-  const out = []
-  const walk = (n) => {
-    if (!n) return
-    if (n.text) out.push(n.text)
-    for (const c of n.content ?? []) walk(c)
-    if (n.type === 'paragraph' || n.type === 'heading') out.push('\n')
-  }
-  walk(body)
-  return out.join('')
-}
+const jira = jiraClient({ url: JIRA_URL, token: JIRA_TOKEN, email: JIRA_EMAIL })
+const { base, searchIssues, comments, text } = jira
 
 const HEADER = /^[\s*_#]*(?:h\d\.\s*)?[*_]*(DECISIÓN|DECISION|DESVÍO|DESVIO)\b/i
 const PENDING = /^[\s*_]*KB:[*_]*\s*pendiente\b/im

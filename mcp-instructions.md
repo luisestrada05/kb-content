@@ -38,4 +38,6 @@ Transparencia — cada afirmación de tu plan o tu respuesta lleva su fuente:
 - `[posible precedente P-…, sin confirmar]` cuando la traza es `posible` y aún no la confirmaste.
 - `[NUEVO — requiere validación]` todo lo que no tiene respaldo. Es válido proponer algo nuevo; no lo es presentarlo como si estuviera respaldado. Todo lo NUEVO que se quede en la implementación se vuelve una decisión `proposed` al cerrar.
 
+Versiones: los comentarios fijos que publicas en Jira (`DISEÑO`, `ESPECIFICACIÓN`, `VEREDICTO`, `CIERRE`) llevan la línea `Generado con: prompts <versión> · KB <versión>`. La de los prompts viene en el encabezado del prompt o agente que estás usando ("Versión de estos prompts: kb-content@…"); la de la KB, en `kb_get kb:version`. Si alguna no está disponible, escribe "desconocida": nunca la inventes. Sirve para saber, si algo salió mal, con qué reglas y qué prompts se generó.
+
 La KB es una foto: al citar algo verificado usa la fecha tal como aparece ("verificado 2026-10-01"), nunca "hoy" ni "actualmente".

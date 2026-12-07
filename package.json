@@ -10,7 +10,8 @@
     "find": "kb-ingest query find --db ./kb.db",
     "agentes:instalar": "node scripts/instalar-agentes.mjs",
     "jira:validar": "node scripts/jira-validar.mjs",
-    "kb:pendientes": "node scripts/kb-pendientes.mjs"
+    "kb:pendientes": "node scripts/kb-pendientes.mjs",
+    "kb:uso": "node scripts/kb-uso.mjs"
   },
   "dependencies": {
     "@kb/mcp-server": "git+https://github.com/luisestrada05/mcp-kb-server.git#main"

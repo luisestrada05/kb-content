@@ -26,9 +26,23 @@ import {
 import { homedir, platform } from 'node:os'
 import { basename, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { execFileSync } from 'node:child_process'
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '..', '..')
 const MARCA = '<!-- generado por kb-content (npm run agentes:instalar): no lo edites aquí -->'
+
+/** Commit de kb-content; "+cambios" si hay cambios locales sin commit en lo que se instala. */
+function versionPrompts() {
+  try {
+    const git = (...a) => execFileSync('git', ['-C', ROOT, ...a], { encoding: 'utf-8' }).trim()
+    const sha = git('rev-parse', '--short', 'HEAD')
+    const dirty = git('status', '--porcelain', '--', 'agentes', '.github/prompts') !== ''
+    return `kb-content@${sha}${dirty ? '+cambios' : ''}`
+  } catch {
+    return 'desconocida'
+  }
+}
+const VERSION = versionPrompts()
 
 const args = process.argv.slice(2)
 const opt = (name, def) => {
@@ -78,12 +92,13 @@ function modeloDe(nombre) {
 /** Reescribe el frontmatter: quita un `model:` previo y pone el del nivel (si hay). */
 function conModelo(texto, modelo) {
   const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(texto)
-  if (!m) return `${MARCA}\n${texto}`
+  const cabecera = `${MARCA}\n<!-- Versión de estos prompts: ${VERSION} -->`
+  if (!m) return `${cabecera}\n${texto}`
   const front = m[1]
     .split(/\r?\n/)
     .filter((l) => !/^model\s*:/.test(l))
   if (modelo) front.push(`model: ${JSON.stringify(modelo)}`)
-  return `---\n${front.join('\n')}\n---\n${MARCA}\n${texto.slice(m[0].length)}`
+  return `---\n${front.join('\n')}\n---\n${cabecera}\n${texto.slice(m[0].length)}`
 }
 
 /** Solo tocamos lo nuestro: archivos con la marca o enlaces viejos a este repo. */
@@ -132,6 +147,7 @@ for (const t of targets) {
 }
 
 if (sinNivel.length) console.log(`\nSin nivel en agentes/modelos.json: ${sinNivel.join(', ')} (usarán el modelo seleccionado).`)
+console.log(`\nVersión instalada: ${VERSION}`)
 console.log('\nDespués de cada git pull en kb-content, vuelve a correr: npm run agentes:instalar')
 if (conflictos > 0) {
   console.log(`${conflictos} conflicto(s): bórralos o renómbralos y vuelve a correr el comando.`)

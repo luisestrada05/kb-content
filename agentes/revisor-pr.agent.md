@@ -57,6 +57,7 @@ VEREDICTO: APROBAR | CAMBIOS REQUERIDOS | REQUIERE HUMANO
 Commit: <sha completo>
 Issue: <clave> · Especificación: v<N> | sin especificación
 Dominio del repo: <id> | sin dominio en la constitución
+Generado con: prompts <versión> · KB <versión>
 
 ## Bloqueantes
 - [NO CUMPLE] <ID> — <qué> · <evidencia> · <qué cambiar>

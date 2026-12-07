@@ -45,7 +45,7 @@ En una rama del kb-content de la organización escribe lo aprobado y corre `npm 
 
 ## Paso 4 — Cerrar
 
-1. Comenta en la épica (MCP de Atlassian): `CIERRE` con la lista de IDs propuestos a la KB y el enlace al PR de kb-content.
+1. Comenta en la épica (MCP de Atlassian): `CIERRE`, en la línea siguiente `Generado con: prompts <versión> · KB <versión>`, la lista de IDs propuestos a la KB y el enlace al PR de kb-content.
 2. Marca la tarea como cerrada en `.kb/tareas/<EPICA>/estado.md`.
 
 **Siguiente paso:** ninguno para esta tarea. Cuando el PR de kb-content se mergee, lo aprendido queda disponible para la siguiente.

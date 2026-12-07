@@ -43,6 +43,7 @@ Arma el comentario y **espera aprobación del dev**:
 ```
 ESPECIFICACIÓN v1 (vía rápida)
 Criterios de vía rápida: <capa> · <N> objetos · sin otro dominio · sin cambio de contrato
+Generado con: prompts <versión> · KB <versión>
 
 ## Qué se hace y por qué
 <2–4 líneas>

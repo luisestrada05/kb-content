@@ -1,0 +1,23 @@
+# Plantilla — copia a constitucion/dominios.yaml (uno solo para todo el sistema)
+# Los nombres de aquí son de ejemplo. El archivo real no se sube a este repo (ver README).
+metadata:
+  version: "0.1.0"
+  created_at: "YYYY-MM-DD"
+  owner: "equipo-arquitectura"
+
+dominios:
+  - id: dominio-a                     # OBLIGATORIO — minúsculas, sin espacios
+    descripcion: "Qué resuelve este dominio, en una línea"
+    repos: [bd-dominio-a, ms-dominio-a]   # OBLIGATORIO — ids de catalogo/repos.yaml
+    responsable_de:                   # OBLIGATORIO — qué le pertenece
+      - "procesos o funcionalidades que solo este dominio implementa"
+      - "objetos de BD: prefijos de tablas y SPs que le pertenecen (ej. AAA*)"
+    no_es_responsable_de:             # recomendado — lo que suele confundirse con este dominio
+      - "funcionalidad que vive en dominio-b"
+    si_necesita_otro_dominio: "consumir su servicio o SP público; no replicar su lógica ni escribir en sus tablas"
+
+  - id: dominio-b
+    descripcion: "Qué resuelve este dominio, en una línea"
+    repos: [bd-dominio-b, ms-dominio-b]
+    responsable_de:
+      - "objetos de BD con prefijo BBB*"

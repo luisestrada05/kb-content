@@ -7,6 +7,7 @@ validado_con: "<persona de negocio que lo aprobó>"
 fecha: YYYY-MM-DD
 origen:                    # PRD, Confluence, incidente de Jira...
   - confluence://...
+  - jira:PROJ-100#comment-12345   # si nace de un comentario DECISIÓN / DESVÍO: así sale de "Pendientes de la KB"
 superseded_by:             # solo si status: superseded → DEC-XXX-NNN
 ---
 # DEC-XXX-NNN — Título corto de la decisión

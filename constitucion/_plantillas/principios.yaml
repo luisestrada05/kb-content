@@ -1,0 +1,24 @@
+# Plantilla — copia a constitucion/principios.yaml
+# Los textos de aquí son de ejemplo. El archivo real no se sube a este repo (ver README).
+metadata:
+  version: "0.1.0"
+  created_at: "YYYY-MM-DD"
+  owner: "equipo-arquitectura"
+
+principios:
+  - id: CONST-001                     # OBLIGATORIO — CONST-NNN, no reutilizar IDs
+    summary: "Cada función vive en el repo del dominio al que pertenece"   # OBLIGATORIO
+    severidad: bloqueante             # OBLIGATORIO — bloqueante | advertencia
+    verificacion: automatica          # OBLIGATORIO — automatica | llm | humana
+    como_se_verifica: "El diff toca objetos cuyo prefijo pertenece a otro dominio (dominios.yaml)"
+    rationale: "Por qué existe. Si no se sabe: 'heredado, sin documentar'"
+    excepciones: "Cuándo se permite y quién lo autoriza; vacío si no hay"
+    status: active                    # active | draft | deprecated
+
+  - id: CONST-002
+    summary: "Ejemplo: preferir un componente nuevo antes que modificar uno central con muchas dependencias"
+    severidad: advertencia
+    verificacion: llm
+    como_se_verifica: "El diseño o el diff modifica un objeto con más de N dependientes"
+    rationale: "heredado, sin documentar"
+    status: draft

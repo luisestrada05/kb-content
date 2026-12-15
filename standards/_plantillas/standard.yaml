@@ -20,3 +20,5 @@ standards:
     decision: DEC-XXX-NNN     # opcional — nota del vault con el porqué completo
     owner: "equipo-x"
     status: active            # active | draft | deprecated
+    verificacion: automatica  # automatica (linter/hook/script, sin IA) | llm (lo revisa la capa de razonamiento) | humana (lo confirma el revisor del PR)
+    gate: XX-NN               # opcional — ID corto con el que los agentes y checklists lo citan (ej. BD-01)

@@ -12,3 +12,6 @@ node_modules
 
 # Local-only test seeds (no se publican)
 rules/**/*-extras.yaml
+
+# Estado local de tareas (si alguien trabaja dentro de este repo)
+.kb/

@@ -2,6 +2,8 @@
 
 Reglas de negocio en YAML, ingestadas a la KB que sirve `@kb/mcp-server`. Este repo es **contenido**, no código de servidor. Cada cambio a una regla pasa por PR y, al mergear a `main`, se publica una nueva data image en GHCR que el server consume.
 
+> Flujo de trabajo de los devs (planificar → Jira → especificar → implementar → revisar → cerrar): [FLUJO.md](FLUJO.md).
+
 ## Flujo de extremo a extremo
 
 ```

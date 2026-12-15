@@ -92,7 +92,9 @@ function modeloDe(nombre) {
 /** Reescribe el frontmatter: quita un `model:` previo y pone el del nivel (si hay). */
 function conModelo(texto, modelo) {
   const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(texto)
-  const cabecera = `${MARCA}\n<!-- Versión de estos prompts: ${VERSION} -->`
+  // La versión va en texto visible, no en un comentario HTML: así le llega
+  // seguro al modelo, que la copia en la línea "Generado con:".
+  const cabecera = `${MARCA}\n> Versión de estos prompts: ${VERSION}\n`
   if (!m) return `${cabecera}\n${texto}`
   const front = m[1]
     .split(/\r?\n/)

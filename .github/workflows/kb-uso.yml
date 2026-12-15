@@ -34,8 +34,13 @@ jobs:
         with:
           node-version: '22'
 
+      # pipefail: si Jira falla, el job falla y no cierra la issue de la semana
+      # pasada (sin él, `tee` ocultaría el error y se publicaría un reporte vacío).
       - name: Reporte
-        run: node scripts/kb-uso.mjs --dias 7 | tee reporte.md
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/kb-uso.mjs --dias 7 | tee reporte.md
 
       - name: Publicar
         run: |
